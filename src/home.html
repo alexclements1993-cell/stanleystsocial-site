@@ -1,0 +1,116 @@
+<section class="hero" id="top">
+  <img class="hero__mark" src="assets/mark.svg" alt="" width="520" height="520">
+  <div class="hero__inner">
+    <div>
+      <p class="hero__kicker">Stanley St. Social — with Alex Clements, Max Gawn &amp; Luke Plapp</p>
+      <h1 class="display">Welcome to the Social Club.</h1>
+      <p class="hero__rhythm"><span>News on Mondays.</span> <span>Interviews on Wednesdays.</span> <span>Grand Tour coverage daily.</span></p>
+    </div>
+    <a class="btn btn--light" href="#listen" data-event="Listen now">LISTEN NOW.</a>
+  </div>
+</section>
+
+<nav class="listen" id="listen" aria-label="Listen and watch">
+{{LISTEN_LINKS}}
+</nav>
+
+<section class="section" id="shows">
+  <div class="section__head">
+    <h2 class="display">The week on Stanley St.</h2>
+    <span class="muted">(3) Shows</span>
+  </div>
+  <div class="grid">
+    <article class="show dots">
+      <div class="show__meta"><span>01 — Monday</span><span class="show__tag">Presented by Giant</span></div>
+      <h3 class="display">Social Club</h3>
+      <p>The weekly news show. Max, Plappy and the gang run through the week's racing, the hot takes and the races that matter next.</p>
+    </article>
+    <article class="show dots">
+      <div class="show__meta"><span>02 — Wednesday</span></div>
+      <h3 class="display">Interviews</h3>
+      <p>Long-form chats with riders, team bosses and the people behind the sport — road, gravel, MTB and beyond.</p>
+    </article>
+    <article class="show dots">
+      <div class="show__meta"><span>03 — Every day of a Grand Tour</span></div>
+      <h3 class="display">Race Daily</h3>
+      <p>Daily coverage through the Tour de France, recorded on the ground.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="episodes" style="padding-top: 0">
+  <div class="section__head">
+    <h2 class="display">Latest episodes</h2>
+    <a href="episodes/"><b>View all episodes →</b></a>
+  </div>
+  <div class="episodes">
+{{EPISODES}}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__head">
+    <h2 class="display">Who's on the mic</h2>
+    <span class="muted">Started as Zoom calls. Now a proper show.</span>
+  </div>
+  <div class="grid">
+    <div class="host">
+      <div class="host__tile" aria-hidden="true"><span class="display">Max</span></div>
+      <h3 class="host__name display">Max Gawn</h3>
+      <span>AFL captain. Cycling tragic. Co-host.</span>
+    </div>
+    <div class="host">
+      <div class="host__tile host__tile--dark" aria-hidden="true"><span class="display">Plappy</span></div>
+      <h3 class="host__name display">Luke Plapp</h3>
+      <span>WorldTour pro. The view from inside the bunch. Co-host.</span>
+    </div>
+    <div class="host">
+      <div class="host__tile" aria-hidden="true"><span class="display">Alex</span></div>
+      <h3 class="host__name display">Alex Clements</h3>
+      <span>Founder and producer. Behind the desk, and the edit.</span>
+    </div>
+  </div>
+</section>
+
+<div class="split">
+  <section class="panel panel--dark" id="live">
+    <span class="eyebrow">(LIVE) Summer 2027</span>
+    <h2 class="display">Come and see the pod live.</h2>
+    <ul class="events">
+      <li><span><b>Geelong</b> — The Sporting Globe, Cadel Evans race weekend</span><span>January 2027</span></li>
+      <li><span><b>Adelaide</b> — Santos Tour Down Under</span><span>January 2027</span></li>
+    </ul>
+{{TICKETS_CTA}}
+  </section>
+  <section class="panel" id="join">
+    <span class="eyebrow">( ) Join the Social</span>
+    <h2 class="display">Get on the list.</h2>
+    <p class="join__lede">Membership is on the way, and live show tickets are close. Leave your email and you'll hear first. No spam, just the Social Club.</p>
+{{JOIN_CTA}}
+    <form class="join" name="join" method="POST" action="{{ROOT}}thanks/" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="join">
+      <p class="join__hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <div class="join__row">
+        <label class="join__field"><span>First name</span><input name="name" autocomplete="given-name"></label>
+        <label class="join__field"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <fieldset class="join__picks">
+        <legend>Tell me about</legend>
+        <label><input type="checkbox" name="interest" value="Membership" checked> Membership</label>
+        <label><input type="checkbox" name="interest" value="Live shows"> Live shows (Geelong, Adelaide)</label>
+        <label><input type="checkbox" name="interest" value="Newsletter" checked> The newsletter</label>
+      </fieldset>
+      <button class="btn" type="submit">Register interest →</button>
+    </form>
+  </section>
+</div>
+
+<section class="section" id="partners">
+  <div class="section__head">
+    <h2 class="display">Partners</h2>
+    <a href="mailto:alex@stanleystreetsocial.com"><b>Work with us — alex@stanleystreetsocial.com →</b></a>
+  </div>
+  <ul class="partners">
+    <li>Giant</li><li>Pillar Performance</li><li>Oakley</li><li>Café du Cycliste</li><li>Quad Lock</li><li>Knog</li><li>Zwift</li>
+  </ul>
+</section>

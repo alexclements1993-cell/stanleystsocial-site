@@ -1,0 +1,45 @@
+<section class="section">
+  <div class="section__head">
+    <h1 class="display page-title">All episodes</h1>
+    <span class="muted">({{EPISODE_COUNT}}) and counting</span>
+  </div>
+  <p class="lede">Every Stanley St. Social episode in one place. Interviews with a write-up have a "Read" link.</p>
+  <div class="archive__tools">
+    <label class="visually-hidden" for="archive-search">Search episodes</label>
+    <input id="archive-search" class="archive__search" type="search" placeholder="Search a guest, race or topic" autocomplete="off">
+    <div class="archive__filters" role="group" aria-label="Show">
+      <button type="button" class="chip is-on" data-kind="">All</button>
+      <button type="button" class="chip" data-kind="Interview">Interviews</button>
+      <button type="button" class="chip" data-kind="Social Club">Social Club</button>
+      <button type="button" class="chip" data-kind="Race Daily">Race Daily</button>
+    </div>
+  </div>
+  <p class="archive__empty muted" hidden>No episodes match that search.</p>
+{{YEARS}}
+</section>
+<script>
+{
+  const q = document.getElementById('archive-search');
+  const chips = [...document.querySelectorAll('.chip')];
+  const rows = [...document.querySelectorAll('.archive__row')];
+  const years = [...document.querySelectorAll('.archive__year')];
+  const empty = document.querySelector('.archive__empty');
+  let kind = '';
+  const apply = () => {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const r of rows) {
+      const ok = (!kind || r.dataset.kind === kind) && (!term || r.dataset.text.includes(term));
+      r.hidden = !ok; if (ok) shown++;
+    }
+    for (const y of years) y.hidden = !y.querySelector('.archive__row:not([hidden])');
+    empty.hidden = shown > 0;
+  };
+  q.addEventListener('input', apply);
+  for (const c of chips) c.addEventListener('click', () => {
+    kind = c.dataset.kind;
+    for (const o of chips) o.classList.toggle('is-on', o === c);
+    apply();
+  });
+}
+</script>

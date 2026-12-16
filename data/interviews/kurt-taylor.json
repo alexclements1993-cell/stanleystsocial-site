@@ -1,0 +1,96 @@
+{
+  "slug": "kurt-taylor-tudor",
+  "guest": "Kurt Taylor",
+  "guestAka": [
+    "Kurt",
+    "Tudor Pro Cycling head of innovation"
+  ],
+  "matchNames": [
+    "Kurt Taylor"
+  ],
+  "recorded": "2026-11-30",
+  "reviewNote": "Kurt asked to review the edit and to steer clear of the UCI safety-data discussion. This write-up leaves that out. Check it against the final aired edit before publishing.",
+  "headline": "Inside Tudor's innovation lab: mannequins, helmets and the 80% problem",
+  "dek": "Tudor Pro Cycling's head of innovation, Kurt Taylor, explains how a four-year-old team built a six-person innovation group, why its wind tunnel riders are mannequins, what real crashes taught them about helmets, and the single biggest free gain for everyday riders.",
+  "description": "Tudor's Kurt Taylor on pedalling wind-tunnel mannequins, helmet research from real crashes, the BMC TT bike and the free aero gain for everyday riders.",
+  "tags": [
+    "Tudor Pro Cycling",
+    "aerodynamics",
+    "helmet safety",
+    "wind tunnel",
+    "BMC time trial bike",
+    "Oakley helmets",
+    "Fabian Cancellara"
+  ],
+  "sections": [
+    {
+      "heading": "A team built for the long game",
+      "paragraphs": [
+        "Tudor Pro Cycling is only four years old, and Kurt sees that as an advantage. Older teams were shaped by what they needed 20 years ago. A new team can look at where the sport is going and build towards it. Most teams put nearly every dollar into riders, because riders bring results now. Tudor's stable backing lets it plan three, five and ten years ahead, and much of Kurt's work, he says plainly, won't help anyone win tomorrow.",
+        "He pitched the idea of an innovation team to Fabian Cancellara while working as a coach at Team DSM, after an earlier role with Cycling Canada working between riders, coaches and equipment. It was an easy sell: Cancellara had always tested equipment obsessively and understood his own demands. The innovation group now has six full-time staff: three engineers, a data scientist, an industrial designer and two PhD students working with universities."
+      ]
+    },
+    {
+      "heading": "Where the power goes",
+      "paragraphs": [
+        "Cycling has spent decades making riders fitter, which is really about how much energy a rider can put into the system. Kurt's question is where that power goes, and how more of it can be turned into speed. That is one arm of the team's work. The other is building tools and data systems so coaches, sports directors and nutritionists spend their time coaching and cooking rather than wrangling spreadsheets.",
+        "Tudor doesn't make bikes, wheels or tyres, so it works closely with partners. Instead of asking a supplier for a new bike and testing whatever arrives, the team brings its own data on what a WorldTour race demands and steers the design from the start. The new BMC time trial bike was built that way, using simulation, wind tunnel testing and real-world validation."
+      ]
+    },
+    {
+      "heading": "Why the wind tunnel riders are mannequins",
+      "paragraphs": [
+        "One of Kurt's first hires was an industrial designer, Martin, a former world champion downhill skateboarder who has hit around 130 km/h on a board. Everything in modern performance work is digital, from 3D scans of riders to computer simulations of airflow, so he touches almost every project.",
+        "One of those projects is a pedalling mannequin built from scratch. A good human rider in the wind tunnel is repeatable to about 1 to 1.5 percent and can test for two to four hours, so you need to find gains bigger than that, quickly. The mannequins don't get tired or hungry, can run around the clock, and are far more repeatable, so the team can chase much smaller gains. Riders get to spend their time training and at altitude camps instead.",
+        "The process always starts in simulation. Around a hundred ideas are narrowed to ten for the wind tunnel, and the best two or three go into real-world validation. The pay-off came this year, when Stefan Küng won on the new time trial bike and Marco Brenner took the overall at the Tour of Poland with help from a time trial. Clothing has its own dedicated engineer, David."
+      ],
+      "quote": {
+        "text": "We don't win races. We try and improve the potential of the rider.",
+        "by": "Kurt Taylor"
+      }
+    },
+    {
+      "heading": "What real crashes say about helmets",
+      "paragraphs": [
+        "The team's first project, started in 2023, was designing helmets from scratch with Oakley: three helmets in about seven months, ready for the next season. Kurt says they still test well independently, especially the road helmet. Once that was done, the team moved straight on to safety.",
+        "With Loughborough University and Dr John Farmer, Tudor collects helmets from real race crashes, along with a questionnaire from the medical team and any video. Researchers grade the damage, then recreate each crash in a lab with new helmets on instrumented head and neck forms, including a head form with a brain and fluid inside, to measure the forces involved.",
+        "A paper from that work looked at more than 750 crashes in professional cycling. In over 90 percent of them, the rider's body hit the ground before their head. Standard drop tests mostly simulate a head-first impact, so the forces on a rider's head in a real crash can be very different. Kurt's view is that even the best-rated helmet can't solve every safety problem, but understanding why concussions happen could shape how helmets are made and regulated over the next decade."
+      ],
+      "quote": {
+        "text": "Over 90% of them, your body hits the ground first and then your head.",
+        "by": "Kurt Taylor, on a study of 750-plus pro crashes"
+      }
+    },
+    {
+      "heading": "Airbags and the next frontier",
+      "paragraphs": [
+        "Kurt follows airbag technology but says it's early. The hurdles are real: proving it makes riders safer, making sure it never fires by mistake, managing the loud bang of the gas canister in a bunch, and making it light and comfortable enough to wear.",
+        "On performance, he points to students at Delft University who build human-powered vehicles that reach 130 to 140 km/h, a reminder of how far there is still to go. For Kurt, the frontier is individualisation: the right setup for a climber like Mathys Rondel may be very different from a sprinter's, and the gains will come from tailoring the whole system to each rider."
+      ]
+    },
+    {
+      "heading": "Scouting for unicorns",
+      "paragraphs": [
+        "Will better equipment widen the gap between juniors on second-hand bikes and pros on custom kit? Kurt thinks judging young riders on results alone is an arms race. He doesn't think it makes sense for a 16-year-old to spend thousands of euros in a wind tunnel to win a local time trial. He would rather scout for physical, technical and tactical talent separately, and look for riders who show potential without the gear. Tudor's development team uses automated data workflows so scouts can spend more time actually talking to riders."
+      ]
+    },
+    {
+      "heading": "A hard season and the riders to come",
+      "paragraphs": [
+        "Kurt calls 2026 difficult. Stefan Küng broke his femur at Omloop Het Nieuwsblad, Rick Pluimers crashed at the front of the same race, and Matteo Trentin crashed out of the front group at the Tour of Flanders. The second half of the year was much stronger. The staff has grown from 30 or 40 people to about 150, and this was the first season the team rode all three Grand Tours. He says it stretched them, and it showed how much of a cycling team is a logistics operation.",
+        "The plan now is to consolidate and keep growing. Cancellara's legacy means a big focus on the Classics and time trials, plus long-term work with young climbers like Rondel, Brenner and Yannis Voisard, and a sprint group including Arvid de Kleijn and Arnaud De Lie. With De Lie, the first step is simply to make him feel at home and take some of the pressure off: Kurt points out he is still very young and has been carrying the Belgian press's expectations for years."
+      ]
+    },
+    {
+      "heading": "The free gain for the rest of us",
+      "paragraphs": [
+        "Kurt's advice for everyday riders: about 75 to 80 percent of your drag comes from your body, not your bike. Learning to hold a more aerodynamic position, under power and when tired, is a bigger gain than any new frame, wheels or skin suit. Riders can estimate their own aero changes from a ride file using the Chung method.",
+        "It matters on the road as well as in time trials. Pros sit in the bunch drafting for most of a race, so Tudor sets riders up for the decisive part, when the bunch splits and riders are on their own. Races are increasingly won by riders who get a gap on a climb and hold it alone, which is part of what makes Remco Evenepoel so hard to beat, and what Paul Seixas did at Il Lombardia."
+      ],
+      "quote": {
+        "text": "If you can be comfortable riding in a more aerodynamic position, that is a bigger gain than you're ever going to get from a new bike.",
+        "by": "Kurt Taylor"
+      }
+    }
+  ]
+}

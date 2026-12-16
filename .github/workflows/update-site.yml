@@ -1,0 +1,39 @@
+# Rebuilds the site every 3 hours so new episodes appear on their own.
+# Also rebuilds whenever anything is pushed, and can be run by hand from the Actions tab.
+name: Update site
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  push:
+    branches: [main]
+    paths-ignore: ['public/**', 'data/episodes.json', 'data/videos.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build.mjs
+      - name: Commit if anything changed
+        run: |
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          git add public data
+          if git diff --cached --quiet; then
+            echo "No new episodes."
+          else
+            git commit -m "Update episodes"
+            git push
+          fi

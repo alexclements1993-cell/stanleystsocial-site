@@ -1,0 +1,37 @@
+<article class="article">
+  <header class="article__hero">
+    <div class="article__inner">
+      <a class="crumb" href="{{ROOT}}interviews/">← All interviews</a>
+      <p class="article__kicker">Interview · {{GUEST}}{{DATE_LABEL}}</p>
+      <h1 class="display">{{HEADLINE}}</h1>
+      <p class="article__dek">{{DEK}}</p>
+      <div class="article__listen">
+        <a class="btn btn--orange" href="{{LISTEN_URL}}" rel="noopener" data-event="Listen click" data-guest="{{GUEST}}">Listen to the episode →</a>
+        <a class="btn btn--ghost" href="{{WATCH_URL}}" rel="noopener" data-event="Watch click" data-guest="{{GUEST}}">Watch on YouTube</a>
+      </div>
+    </div>
+  </header>
+{{VIDEO}}
+  <div class="article__body">
+    <nav class="toc" aria-label="In this interview">
+      <b>In this interview</b>
+      <ol>
+{{TOC}}
+      </ol>
+    </nav>
+    <div class="prose">
+{{SECTIONS}}
+      <p class="prose__end">Hear the full conversation with {{GUEST}} on <a href="{{LISTEN_URL}}" rel="noopener">Stanley St. Social</a>, wherever you get your podcasts.</p>
+    </div>
+  </div>
+</article>
+
+<section class="section">
+  <div class="section__head">
+    <h2 class="display">More interviews</h2>
+    <a href="{{ROOT}}interviews/"><b>All interviews →</b></a>
+  </div>
+  <div class="episodes">
+{{MORE}}
+  </div>
+</section>

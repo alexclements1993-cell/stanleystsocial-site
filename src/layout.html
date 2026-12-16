@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta property="og:type" content="{{OG_TYPE}}">
+<meta property="og:site_name" content="Stanley St. Social">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{siteUrl}}/assets/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FF5536">
+<link rel="icon" href="{{ROOT}}assets/favicon.svg" type="image/svg+xml">
+{{HEAD_EXTRA}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,800;1,900&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="{{ROOT}}assets/styles.css">
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+
+<div class="ticker" role="region" aria-label="Guests on Stanley St. Social">
+  <div class="ticker__track">
+    <div class="ticker__set">{{TICKER}}<span class="ticker__sep" aria-hidden="true">/</span></div>
+    <div class="ticker__set" aria-hidden="true" inert>{{TICKER}}<span class="ticker__sep">/</span></div>
+  </div>
+</div>
+
+<header class="nav">
+  <nav class="nav__links nav__sections" aria-label="Sections">
+    <a href="{{ROOT}}#shows"><span class="nav__count">(3)</span> <b>Shows</b></a>
+    <a href="{{ROOT}}interviews/"><span class="nav__count">({{INTERVIEW_COUNT}})</span> <b>Interviews</b></a>
+    <a href="{{ROOT}}#live"><span class="nav__live">(LIVE)</span> <b>Events</b></a>
+    <a href="{{ROOT}}#partners"><span class="nav__count">(7)</span> <b>Partners</b></a>
+  </nav>
+  <a class="brand" href="{{ROOT}}" aria-label="Stanley St. Social home">
+    <img class="brand__mark" src="{{ROOT}}assets/logo.svg" alt="" width="36" height="36">
+    <span class="brand__name">Stanley St. Social</span>
+  </a>
+  <div class="nav__links nav__cta">
+    <a class="nav__listen" href="{{ROOT}}#listen"><b>Listen</b> ↗</a>
+    <a class="btn" href="{{ROOT}}#join">Join the Social</a>
+  </div>
+</header>
+
+<main>
+{{MAIN}}
+</main>
+
+<footer class="footer">
+  <div class="footer__word display" aria-hidden="true">Stanley St. Social</div>
+  <div class="footer__row">
+    <span>Stanley St. Social (also known as Stanley Street Social). Cycling News &amp; Interviews. Made in Australia, recorded wherever the racing is.</span>
+    <nav aria-label="Footer">
+      <a href="{{ROOT}}interviews/">Interviews</a>
+      <a href="{{ROOT}}episodes/">All episodes</a>
+{{FOOTER_SOCIAL}}
+      <a href="mailto:alex@stanleystreetsocial.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+{{CONSENT}}
+<script src="{{ROOT}}assets/site.js" defer></script>
+</body>
+</html>
