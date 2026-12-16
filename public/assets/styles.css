@@ -178,7 +178,7 @@ img { max-width: 100%; display: block; }
 .toc { position: sticky; top: 90px; align-self: start; font-size: 13px; border-top: 1px dotted var(--rule); padding-top: 12px; }
 .toc ol { margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; line-height: 1.4; }
 .toc a:hover { color: var(--orange-text); }
-.prose { font-family: 'Archivo', Arial, sans-serif; font-size: 18px; line-height: 1.7; }
+.prose { font-family: 'Archivo', Arial, sans-serif; font-weight: 400; font-size: 18px; line-height: 1.7; }
 .prose section { scroll-margin-top: 90px; }
 .prose section + section { margin-top: 40px; }
 .prose h2 { font-family: var(--display); font-weight: 900; font-style: italic; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
