@@ -110,7 +110,7 @@ img { max-width: 100%; display: block; }
 .panel--dark .eyebrow { color: var(--orange); }
 .eyebrow { font-weight: 700; font-size: 13px; }
 .events { width: 100%; border-top: 1px dotted var(--muted); }
-.events li { list-style: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px dotted var(--muted); }
+.events li { list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px dotted var(--muted); }
 .events ul, ul.events { margin: 0; padding: 0; }
 /* register-interest form */
 .join__lede { margin: 0; max-width: 520px; line-height: 1.6; }
@@ -226,3 +226,4 @@ img { max-width: 100%; display: block; }
 .consent p { margin: 0; }
 .consent__btns { display: flex; gap: 8px; }
 .consent .btn { cursor: pointer; }
+.events li > span:last-child { white-space: nowrap; flex-shrink: 0; text-align: right; }
