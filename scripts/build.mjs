@@ -5,6 +5,7 @@
 // Run: node scripts/build.mjs            (uses the feed if set)
 //      node scripts/build.mjs --offline  (uses data/episodes.json as is)
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -227,6 +228,8 @@ async function build() {
   const site = config.siteUrl;
 
   const layout = await readFile(p('src', 'layout.html'), 'utf8');
+  // Changes whenever the CSS changes, so browsers don't keep a cached old copy.
+  const cssVersion = createHash('sha1').update(await readFile(p('public', 'assets', 'styles.css'))).digest('hex').slice(0, 8);
   // Ticker: everyone who's been on the pod. Guests with a write-up link to it.
   const guestNames = [...new Set([
     ...interviews.map((i) => i.guest),
@@ -271,7 +274,7 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
 
   // root = relative path back to the site root, so pages work in any folder.
   const page = (root, v) => fill(layout, {
-    ...links, siteUrl: site, ROOT: root, TICKER: tickerItems(root), INTERVIEW_COUNT: interviews.length, OG_TYPE: 'website',
+    ...links, siteUrl: site, ROOT: root, CSS_VERSION: cssVersion, TICKER: tickerItems(root), INTERVIEW_COUNT: interviews.length, OG_TYPE: 'website',
     HEAD_EXTRA: headExtra(v.NOINDEX),
     CONSENT: analytics.ga4Id ? `<div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden>
   <p>We use Google Analytics cookies to see which episodes and interviews people read. No ads, nothing sold.</p>

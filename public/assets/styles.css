@@ -78,18 +78,18 @@ img { max-width: 100%; display: block; }
 /* episodes */
 .episodes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .episodes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) {
-  .episodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ep__tile { padding: 12px; }
-  .ep__tile span { font-size: 22px; }
-  .ep__body { padding: 12px; }
-  .ep__title { font-size: 13px; }
-}
 .ep { display: flex; flex-direction: column; border: 1px dotted var(--rule); margin: 0 -1px -1px 0; background: var(--paper); }
 .ep__tile { aspect-ratio: 1 / 1; padding: 20px; display: flex; align-items: flex-end; background: var(--orange); color: var(--ink); overflow: hidden; }
 .ep:nth-child(4n+2) .ep__tile { background: var(--ink); color: var(--orange); }
 .ep:nth-child(4n+3) .ep__tile { background: #E7E2D8; }
-.ep__tile span { font-size: clamp(36px, 3.4vw, 52px); overflow-wrap: break-word; hyphens: manual; }
+.ep__tile { container-type: inline-size; }
+/* Size names to the tile, so the longest word (Tuckwell, Plowright, Matthews) always fits. */
+.ep__tile span { min-width: 0; font-size: min(52px, 15cqi); overflow-wrap: anywhere; hyphens: manual; }
+@media (max-width: 520px) {
+  .ep__tile { padding: 12px; }
+  .ep__body { padding: 12px; }
+  .ep__title { font-size: 13px; }
+}
 .ep__body { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
 .ep__meta { font-size: 12px; color: var(--muted); }
 .ep__title { font-weight: 700; font-size: 15px; line-height: 1.4; }
