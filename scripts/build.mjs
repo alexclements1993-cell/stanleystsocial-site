@@ -48,7 +48,7 @@ export function guestOf(title) {
   return parts.find((x) => name.test(x) && !HOSTS.test(x) && !NOT_NAMES.test(x)) || '';
 }
 
-// News on Mondays, interviews on Wednesdays, Grand Tour coverage daily.
+// News on Mondays, interviews on Wednesdays, daily race coverage.
 export function kindOf(title, date) {
   if (/social club/i.test(title)) return 'Social Club';
   if (guestOf(title)) return 'Interview';
@@ -390,7 +390,7 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
   await writePage('episodes/index.html', page('../', {
     TITLE: 'All episodes | Stanley St. Social (Stanley Street Social) cycling podcast',
     OG_TITLE: 'Every Stanley St. Social episode',
-    DESCRIPTION: 'Every episode of Stanley St. Social, the Australian cycling podcast with Max Gawn and Luke Plapp: interviews, the Social Club news show and daily Grand Tour coverage.',
+    DESCRIPTION: 'Every episode of Stanley St. Social, the Australian cycling podcast with Max Gawn and Luke Plapp: interviews, the Social Club news show and daily race coverage from the Australian summer to the Tour de France.',
     CANONICAL: `${site}/episodes/`, MAIN: archiveMain,
     JSONLD: ldJson({ '@context': 'https://schema.org', '@graph': [organization, { '@type': 'CollectionPage', name: 'All episodes', url: `${site}/episodes/` }] }),
   }));
@@ -435,7 +435,7 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
   await writePage('index.html', page('', {
     TITLE: 'Stanley St. Social (Stanley Street Social) | Cycling Podcast with Max Gawn & Luke Plapp',
     OG_TITLE: 'Stanley St. Social | Cycling News & Interviews',
-    DESCRIPTION: 'Stanley St. Social (Stanley Street Social) is the Australian cycling podcast with Max Gawn and Luke Plapp: the Social Club news show on Mondays, long-form interviews on Wednesdays, and daily Grand Tour coverage.',
+    DESCRIPTION: 'Stanley St. Social (Stanley Street Social) is the Australian cycling podcast with Max Gawn and Luke Plapp: the Social Club news show on Mondays, long-form interviews on Wednesdays, and daily race coverage from the Australian summer to the Tour de France.',
     CANONICAL: `${site}/`, MAIN: homeMain, JSONLD: ldJson(homeLd),
   }));
 
