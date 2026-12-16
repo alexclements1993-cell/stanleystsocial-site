@@ -36,23 +36,30 @@ function attr(xml, name, attribute) {
   return m ? decode(m[1]) : '';
 }
 
+// The guest's name, when a title carries one as its own part:
+// "Wyn Masters: Downhill's..." / "A Sports Director... | Sam Bewley" / "... w/ Matthew Keenan".
+const HOSTS = /^(max gawn|luke plapp|lucas plapp|plappy|alex clements|campbell flakemore|cambo|max|alex|matt keenan|matthew keenan|keeno)$/i;
+const NOT_NAMES = /\b(tour|giro|vuelta|stage|day|unpack|race|rankings|preview|review|recap|summer|weekend|worlds?|olympics?|uae|tdf|tt|social|club|cycling|psychology|lockdown|monaco|tokyo|desert|breakfast|podium|watts|data|season|year|future|interview|maillot|debut|team|classics?|sanremo|san|remo|roubaix|paris|nice|hangover|law|culture|evolution|patagonia|home|tweet|chaos|sorry|nats|strength|ever|update|performance|france|sense|the|my)\b/i;
+export function guestOf(title) {
+  const parts = title.split(/\s[|–—]\s|\s-\s|:\s|\bw\/\s|\bfeat\.\s|\bft\.\s/).map((x) => x.trim().replace(/^(dr\.?|sir)\s+/i, ''));
+  // Two or three capitalised words; "de", "van", "der" and the like allowed between them (Koen de Kort).
+  const name = /^[A-Z][\p{L}'’.-]+(?:\s(?:(?:de|van|der|den|di|da|le|la|du)\s)?[A-Z][\p{L}'’.-]+){1,2}$/u;
+  return parts.find((x) => name.test(x) && !HOSTS.test(x) && !NOT_NAMES.test(x)) || '';
+}
+
 // News on Mondays, interviews on Wednesdays, Grand Tour coverage daily.
 export function kindOf(title, date) {
   if (/social club/i.test(title)) return 'Social Club';
-  if (/\bstage \d+|race daily|rest day|recap|team sheet/i.test(title)) return 'Race Daily';
+  if (guestOf(title)) return 'Interview';
+  if (/\bstage \d+|race daily|rest day|recap|team sheet|unpack|\bday \d|preview|review|wash-?up|tour de france|\bgiro\b|vuelta|\btt\b/i.test(title)) return 'Race Daily';
   const day = date instanceof Date && !isNaN(date) ? date.getUTCDay() : -1;
-  if (day === 1) return 'Social Club'; // Monday news show
-  if (/preview|review|wash-?up/i.test(title)) return 'Race Daily';
-  return 'Interview';
+  if (day === 3) return 'Interview'; // Wednesday
+  return 'Social Club';
 }
 
-// Big text on the episode tile: the guest name when the title starts with one
-// ("Wyn Masters: ..." / "Wyn Masters | ..." / "Wyn Masters - ..."), else the show name.
+// Big text on the episode tile: the guest's name, else the show.
 export function tileOf(title, kind) {
-  const first = title.split(/\s[|–—-]\s|:\s/)[0].trim();
-  const words = first.split(/\s+/);
-  if (first !== title && words.length <= 4 && first.length <= 28) return first;
-  return kind;
+  return guestOf(title) || kind;
 }
 
 export function parseFeed(xml) {

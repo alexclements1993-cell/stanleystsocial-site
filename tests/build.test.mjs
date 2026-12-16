@@ -16,14 +16,14 @@ test('decodes CDATA and entities in titles', () => {
 });
 
 test('sorts episodes into shows', () => {
-  assert.deepEqual(eps.map((e) => e.kind), ['Social Club', 'Interview', 'Interview', 'Race Daily', 'Interview', 'Interview']);
+  assert.deepEqual(eps.map((e) => e.kind), ['Social Club', 'Interview', 'Interview', 'Race Daily', 'Interview', 'Social Club']);
 });
 
 test('pulls the guest name for the tile', () => {
   assert.equal(eps[0].tile, 'Social Club');
   assert.equal(eps[1].tile, 'Wyn Masters');
   assert.equal(eps[2].tile, 'Sam Gaze');
-  assert.equal(eps[3].tile, 'Vuelta Stage 21');
+  assert.equal(eps[3].tile, 'Race Daily');
   assert.equal(eps[4].tile, 'Interview');
 });
 
@@ -54,7 +54,7 @@ test('reads YouTube links in every common form', () => {
 test('Monday shows count as Social Club, recaps as Race Daily', () => {
   assert.equal(kindOf('Picnic PostNL lose their licence and cycling\'s big reform', new Date('Mon, 14 Dec 2026 18:57:23 GMT')), 'Social Club');
   assert.equal(kindOf('Del Toro Nearly Went Over the Edge | Stage 2 Recap | TDF 2026', new Date('Mon, 06 Jul 2026 10:00:00 GMT')), 'Race Daily');
-  assert.equal(kindOf('Adam Hansen on GPS trackers, WADA and fixing cycling', new Date('Wed, 15 Oct 2026 10:00:00 GMT')), 'Interview');
+  assert.equal(kindOf('Adam Hansen on GPS trackers, WADA and fixing cycling', new Date('Wed, 14 Oct 2026 10:00:00 GMT')), 'Interview');
 });
 
 test('YouTube feed parsing and matching a write-up to its video', async () => {
@@ -66,4 +66,14 @@ test('YouTube feed parsing and matching a write-up to its video', async () => {
   assert.equal(vids[0].short, true);
   assert.equal(videoFor({ guest: 'Koen de Kort' }, vids).id, 'BBBBBBBBBBB');
   assert.equal(videoFor({ guest: 'Nobody' }, vids), undefined);
+});
+
+test('guest names found in real episode titles, hosts and topics ignored', async () => {
+  const { guestOf } = await import('../scripts/build.mjs');
+  assert.equal(guestOf("Koen de Kort | Lidl-Trek tech and innovation"), 'Koen de Kort');
+  assert.equal(guestOf('A Sports Director Has Never Crossed the Line First | Sam Bewley'), 'Sam Bewley');
+  assert.equal(guestOf('Athlete Psychology | Dr. David Spindler'), 'David Spindler');
+  assert.equal(guestOf('Sorry Bling | Tour de France 2026 Preview w/ Matthew Keenan'), '');
+  assert.equal(guestOf('Tokyo to Ineos | Luke Plapp'), '');
+  assert.equal(guestOf('Keeno\'s Home | Tour Wash-Up, Vuelta Preview'), '');
 });
