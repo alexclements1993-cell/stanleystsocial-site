@@ -243,7 +243,7 @@ async function build() {
 
   const organization = {
     '@type': 'Organization', '@id': `${site}/#org`, name: 'Stanley St. Social', alternateName: SITE_NAMES,
-    url: `${site}/`, logo: `${site}/assets/logo.png`, email: 'alex@stanleystreetsocial.com',
+    url: `${site}/`, logo: `${site}/assets/logo.png`, email: 'stanleystsocial@gmail.com',
     sameAs: Object.entries(links).filter(([k, v]) => ['spotify', 'apple', 'youtube', 'instagram'].includes(k) && /^https?:/.test(v)).map(([, v]) => v),
   };
 
