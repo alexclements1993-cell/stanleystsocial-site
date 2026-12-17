@@ -78,3 +78,41 @@ test('guest names found in real episode titles, hosts and topics ignored', async
   assert.equal(guestOf('Tokyo to Ineos | Luke Plapp'), '');
   assert.equal(guestOf('Keeno\'s Home | Tour Wash-Up, Vuelta Preview'), '');
 });
+
+import { showNotes, minutesOf, racesFor, episodeSlugs } from '../scripts/build.mjs';
+
+test('show notes drop hosting boilerplate and keep paragraphs', () => {
+  const notes = showNotes('<p>Max and Plappy talk the TDU.</p><p>&amp; more.</p><p>---</p><p>Support this podcast: https://podcasters.spotify.com/pod/x</p>');
+  assert.deepEqual(notes, ['Max and Plappy talk the TDU.', '& more.']);
+});
+
+test('reads episode length in minutes', () => {
+  assert.equal(minutesOf('3725'), 62);
+  assert.equal(minutesOf('1:02:05'), 62);
+  assert.equal(minutesOf('45:30'), 46);
+  assert.equal(minutesOf(''), 0);
+});
+
+test('sorts episodes into races, including unnamed July Tour stages', () => {
+  const races = [
+    { slug: 'tdf', re: /tour de france(?! ?femme)|\btdf\b(?!f)/i, months: [7], monthRe: /stage \d+|recap/i },
+    { slug: 'tdff', re: /tour de france ?femmes?|\btdff\b/i },
+  ];
+  const slugs = (e) => racesFor(e, races).map((r) => r.slug);
+  assert.deepEqual(slugs({ title: 'Mauro Schmid is a bargain | Stage 18 recap', kind: 'Race Daily', date: '2026-07-23' }), ['tdf']);
+  assert.deepEqual(slugs({ title: 'Where Was Everyone Else? | TDFF Stage 3', kind: 'Race Daily', date: '2026-08-03' }), ['tdff']);
+  assert.deepEqual(slugs({ title: 'Stage 3 | Tour de France Femmes', kind: 'Race Daily', date: '2022-07-26' }), ['tdff']);
+  assert.deepEqual(slugs({ title: 'Picnic PostNL lose their licence', kind: 'Social Club', date: '2026-07-14' }), []);
+});
+
+test('gives every episode a unique short address', () => {
+  const eps = [
+    { title: 'Giro preview | feat. Max Gawn', date: '2021-05-01' },
+    { title: 'Giro preview | feat. Max Gawn', date: '2022-05-01' },
+    { title: 'A very long title that goes on and on about the Tour de France and the Vuelta and more', date: '2023-01-01' },
+  ];
+  episodeSlugs(eps);
+  assert.equal(eps[0].slug, 'giro-preview-feat-max-gawn');
+  assert.equal(eps[1].slug, 'giro-preview-feat-max-gawn-2022-05-01');
+  assert.ok(eps[2].slug.length <= 70);
+});

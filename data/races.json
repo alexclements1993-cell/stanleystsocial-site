@@ -1,0 +1,138 @@
+[
+  {
+    "slug": "tour-down-under",
+    "name": "Santos Tour Down Under",
+    "short": "Tour Down Under",
+    "aka": [
+      "TDU",
+      "Santos Tour Down Under",
+      "Tour Down Under"
+    ],
+    "match": "tour down under|\\btdu\\b|santos|down under",
+    "title": "Tour Down Under podcast | Stanley St. Social",
+    "metaDescription": "Tour Down Under podcast coverage from Stanley St. Social with Max Gawn and Luke Plapp: previews, recaps, rider interviews and the TDU live show in Adelaide.",
+    "intro": [
+      "The Santos Tour Down Under in Adelaide opens the cycling season every January, and it's the race closest to Stanley St. Social's heart. Max, Plappy and Alex cover it from the roadside, with previews, daily recaps and the riders who make the Australian summer.",
+      "Every episode we've made about the TDU is below, newest first. For 2027 the pod is in Adelaide for the whole race, with a live show during race week."
+    ]
+  },
+  {
+    "slug": "cadel-evans-great-ocean-road-race",
+    "name": "Cadel Evans Great Ocean Road Race",
+    "short": "Cadel's Race",
+    "aka": [
+      "Cadel's Race",
+      "Cadel Evans Great Ocean Road Race",
+      "Surf Coast Classic"
+    ],
+    "match": "cadel['’]?s (race|preview|unpack)|great ocean road|surf coast",
+    "title": "Cadel Evans Great Ocean Road Race podcast | Stanley St. Social",
+    "metaDescription": "Cadel Evans Great Ocean Road Race coverage from Stanley St. Social: previews, recaps and interviews, plus the live show in Geelong on race weekend.",
+    "intro": [
+      "The Cadel Evans Great Ocean Road Race in Geelong closes out the Australian summer of racing. Stanley St. Social has covered Cadel's Race since the early days of the podcast.",
+      "Every episode about the race is below, newest first. In January 2027 the pod does a live show at The Sporting Globe in Geelong on race weekend."
+    ]
+  },
+  {
+    "slug": "australian-road-nationals",
+    "name": "Australian Road National Championships",
+    "short": "Road Nationals",
+    "aka": [
+      "Road Nats",
+      "Australian Road Nationals",
+      "RoadNats"
+    ],
+    "match": "nationals|\\bnats\\b|national champ(ionship)?s?|green and gold",
+    "title": "Australian Road Nationals podcast | Stanley St. Social",
+    "metaDescription": "Australian Road National Championships coverage from Stanley St. Social: previews, recaps and the riders chasing the green and gold jersey.",
+    "intro": [
+      "The Australian Road National Championships kick off the Australian summer every January, with the green and gold jersey on the line in the road race and time trial.",
+      "Here's every Stanley St. Social episode about Road Nationals, newest first."
+    ]
+  },
+  {
+    "slug": "tour-de-france",
+    "name": "Tour de France",
+    "short": "Tour de France",
+    "aka": [
+      "TDF",
+      "Le Tour",
+      "Tour de France"
+    ],
+    "match": "tour de france(?! ?femme)|\\btdf\\b(?!f)",
+    "months": [
+      7
+    ],
+    "monthMatch": "stage \\d+|rest day|recap|preview|wash-?up",
+    "title": "Tour de France podcast | Stanley St. Social",
+    "metaDescription": "Tour de France podcast from Stanley St. Social with Max Gawn and Luke Plapp: daily stage recaps, rest-day voice notes, previews and Tour wash-ups.",
+    "intro": [
+      "In July Stanley St. Social goes daily. Max and Alex recap every stage of the Tour de France, with Plappy's view from inside the bunch whenever he's racing, rest-day voice notes from listeners and a full wash-up when it's over.",
+      "Every Tour de France episode is below, newest first."
+    ]
+  },
+  {
+    "slug": "tour-de-france-femmes",
+    "name": "Tour de France Femmes",
+    "short": "Tour de France Femmes",
+    "aka": [
+      "TDFF",
+      "Tour de France Femmes",
+      "Tour de France Femmes avec Zwift"
+    ],
+    "match": "tour de france ?femmes?|\\btdff\\b",
+    "title": "Tour de France Femmes podcast | Stanley St. Social",
+    "metaDescription": "Tour de France Femmes podcast from Stanley St. Social: a preview and a recap of every stage, with guests from inside the women's peloton.",
+    "intro": [
+      "Stanley St. Social covers the Tour de France Femmes stage by stage, with a preview before the race and a recap after every stage, joined by guests who know the women's peloton from the inside.",
+      "Every episode is below, newest first."
+    ]
+  },
+  {
+    "slug": "giro-d-italia",
+    "name": "Giro d'Italia",
+    "short": "Giro d'Italia",
+    "aka": [
+      "Giro",
+      "Giro d'Italia"
+    ],
+    "match": "\\bgiro\\b|maglia rosa",
+    "title": "Giro d'Italia podcast | Stanley St. Social",
+    "metaDescription": "Giro d'Italia coverage from Stanley St. Social with Max Gawn and Luke Plapp: previews, recaps and interviews with the riders who raced it.",
+    "intro": [
+      "The Giro d'Italia in May is the first grand tour of the year. Here's every Stanley St. Social episode about the Giro, from previews and recaps to the riders who raced it, newest first."
+    ]
+  },
+  {
+    "slug": "vuelta-a-espana",
+    "name": "Vuelta a España",
+    "short": "Vuelta a España",
+    "aka": [
+      "Vuelta",
+      "La Vuelta",
+      "Vuelta a España"
+    ],
+    "match": "vuelta",
+    "title": "Vuelta a España podcast | Stanley St. Social",
+    "metaDescription": "Vuelta a España coverage from Stanley St. Social with Max Gawn and Luke Plapp: previews, weekly reviews and the riders who raced it.",
+    "intro": [
+      "The Vuelta a España closes out the grand tour season in late August and September. Here's every Stanley St. Social episode about the Vuelta, newest first."
+    ]
+  },
+  {
+    "slug": "world-championships",
+    "name": "UCI Road World Championships",
+    "short": "World Championships",
+    "aka": [
+      "Worlds",
+      "World Championships",
+      "UCI Road Worlds"
+    ],
+    "match": "\\bworlds\\b|world championships?|world champs|rainbow jersey",
+    "title": "Road World Championships podcast | Stanley St. Social",
+    "metaDescription": "UCI Road World Championships coverage from Stanley St. Social: previews, recaps, the Australian team and the race for the rainbow jersey.",
+    "intro": [
+      "The UCI Road World Championships decide who wears the rainbow jersey for a year. Here's every Stanley St. Social episode about the Worlds, from team selection to the race itself, newest first."
+    ]
+  }
+]

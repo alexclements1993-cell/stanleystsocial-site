@@ -1,0 +1,31 @@
+<article class="article">
+  <header class="article__hero">
+    <div class="article__inner">
+      <a class="crumb" href="{{ROOT}}episodes/">← All episodes</a>
+      <p class="article__kicker">{{KICKER}}</p>
+      <h1 class="display article__title--ep">{{TITLE}}</h1>
+{{RACE_LINKS}}
+      <div class="article__listen">
+        <a class="btn btn--orange" href="{{LISTEN_URL}}" rel="noopener" data-event="Listen click" data-episode="{{TITLE}}">Listen to the episode →</a>
+        <a class="btn btn--ghost" href="{{WATCH_URL}}" rel="noopener" data-event="Watch click" data-episode="{{TITLE}}">Watch on YouTube</a>
+      </div>
+    </div>
+  </header>
+{{VIDEO}}
+  <div class="article__body article__body--single">
+    <div class="prose">
+{{NOTES}}
+      <p class="prose__end">Stanley St. Social is the Australian cycling podcast with Max Gawn, Luke Plapp and Alex Clements. Listen on <a href="{{spotify}}" rel="noopener">Spotify</a>, <a href="{{apple}}" rel="noopener">Apple Podcasts</a> or <a href="{{youtube}}" rel="noopener">YouTube</a>.</p>
+    </div>
+  </div>
+</article>
+
+<section class="section">
+  <div class="section__head">
+    <h2 class="display">{{MORE_TITLE}}</h2>
+    <a href="{{MORE_HREF}}"><b>{{MORE_LINK}}</b></a>
+  </div>
+  <div class="episodes">
+{{MORE}}
+  </div>
+</section>

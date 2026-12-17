@@ -227,3 +227,15 @@ img { max-width: 100%; display: block; }
 .consent__btns { display: flex; gap: 8px; }
 .consent .btn { cursor: pointer; }
 .events li > span:last-child { white-space: nowrap; flex-shrink: 0; text-align: right; }
+
+/* Episode and race pages */
+.article__title--ep { font-size: clamp(32px, 4.6vw, 64px) !important; max-width: 22ch !important; }
+.article__body--single { grid-template-columns: minmax(0, 720px); }
+.race-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.race-links a { display: inline-block; font: 700 12px var(--mono); padding: 6px 10px; border: 1px solid var(--paper); color: var(--paper); }
+.race-links a:hover { background: var(--orange); border-color: var(--orange); }
+.archive__title a { color: inherit; }
+.archive__title a:hover { color: var(--orange); }
+.race-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.race-chips a { font: 700 13px var(--mono); padding: 8px 12px; border: 1px solid var(--ink); }
+.race-chips a:hover { background: var(--ink); color: var(--paper); }

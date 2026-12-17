@@ -64,6 +64,24 @@ export function tileOf(title, kind) {
   return guestOf(title) || kind;
 }
 
+// Show notes as plain paragraphs: tags stripped, hosting-platform boilerplate and bare links dropped.
+export function showNotes(html = '') {
+  const text = decode(html
+    .replace(/<\/(p|div|li|h\d)>|<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, ''));
+  return text.split(/\n+/).map((t) => t.replace(/\s+/g, ' ').trim())
+    .filter((t) => t && !/support this podcast|anchor\.fm|podcasters\.spotify|send in a voice message|^https?:\/\/\S+$|^---+$/i.test(t))
+    .slice(0, 12);
+}
+// itunes:duration is seconds ("3725") or a clock ("1:02:05" / "62:05").
+export function minutesOf(d = '') {
+  if (!d) return 0;
+  const parts = String(d).split(':').map(Number);
+  if (parts.some(isNaN)) return 0;
+  const secs = parts.length === 1 ? parts[0] : parts.reduce((t, n) => t * 60 + n, 0);
+  return Math.round(secs / 60);
+}
+
 export function parseFeed(xml) {
   const items = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
   return items.map((item) => {
@@ -76,6 +94,9 @@ export function parseFeed(xml) {
       kind,
       date: isNaN(date) ? '' : date.toISOString().slice(0, 10),
       url: tag(item, 'link') || attr(item, 'enclosure', 'url'),
+      summary: showNotes(tag(item, 'description') || tag(item, 'itunes:summary') || tag(item, 'content:encoded')),
+      minutes: minutesOf(tag(item, 'itunes:duration')),
+      audio: attr(item, 'enclosure', 'url'),
     };
   }).filter((e) => e.title);
 }
@@ -209,6 +230,52 @@ async function writePage(rel, html) {
   await writeFile(out, html);
 }
 
+// ---------- races and episode pages ----------
+async function loadRaces() {
+  let list = [];
+  try { list = JSON.parse(await readFile(p('data', 'races.json'), 'utf8')); } catch { return []; }
+  return list.map((r) => ({ ...r, re: new RegExp(r.match, 'i'), monthRe: r.monthMatch ? new RegExp(r.monthMatch, 'i') : null }));
+}
+// Which races an episode is about: its title (or a write-up's tags) names the race, or, for the
+// Tour, it's a daily race show in July that doesn't belong to another race.
+export function racesFor(e, races, it) {
+  const text = [e.title, ...(it?.tags || [])].join(' | ');
+  const named = races.filter((r) => r.re.test(text));
+  const month = e.date ? Number(e.date.slice(5, 7)) : 0;
+  for (const r of races) {
+    if (named.includes(r) || !r.months?.includes(month) || !r.monthRe) continue;
+    if (e.kind === 'Race Daily' && r.monthRe.test(e.title) && !races.some((o) => o !== r && o.re.test(text))) named.push(r);
+  }
+  return named;
+}
+// Short, stable web addresses for episodes: the first words of the title, with the date if two clash.
+export function episodeSlugs(episodes) {
+  const used = new Set();
+  for (const e of [...episodes].sort((a, b) => (a.date || '').localeCompare(b.date || ''))) {
+    let base = '';
+    for (const w of slugify(e.title).split('-').filter(Boolean).slice(0, 9)) {
+      if ((base + '-' + w).length > 70) break;
+      base = base ? `${base}-${w}` : w;
+    }
+    base ||= 'episode';
+    let slug = used.has(base) ? `${base}-${e.date || 'x'}` : base;
+    for (let n = 2; used.has(slug); n++) slug = `${base}-${n}`;
+    used.add(slug);
+    e.slug = slug;
+  }
+}
+// The YouTube upload of an episode: a full video posted within a day of it, with a similar title.
+const words = (t) => new Set(slugify(t).split('-').filter((w) => w.length > 3));
+export function videoForEpisode(e, videos) {
+  if (!e.date) return undefined;
+  const day = Date.parse(e.date);
+  const mine = words(e.title);
+  return videos.filter((v) => !v.short && v.published && Math.abs(Date.parse(v.published) - day) <= 864e5 * 1.5)
+    .map((v) => ({ v, n: [...words(v.title)].filter((w) => mine.has(w)).length }))
+    .sort((a, b) => b.n - a.n)[0]?.v;
+}
+const metaCut = (t, n = 155) => t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
+
 async function build() {
   let episodes;
   try {
@@ -222,6 +289,8 @@ async function build() {
   for (const e of episodes) { e.kind = kindOf(e.title, new Date(e.date)); e.tile = tileOf(e.title, e.kind); }
   const interviews = await loadInterviews();
   const videos = await refreshVideos();
+  const races = await loadRaces();
+  episodeSlugs(episodes);
   // An episode with a write-up is an interview: show the guest's name on its tile.
   for (const it of interviews) {
     const ep = matchEpisode(it, episodes);
@@ -364,9 +433,108 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
     }] }),
   }));
 
+  // ---- episode pages ----
+  // Every feed episode without a write-up gets its own page: show notes, player links, video and related episodes.
+  // Episodes with a write-up point at the interview page instead.
+  // A write-up belongs to one episode (the one matchEpisode picks); a guest's older episodes keep their own pages.
+  const writeUpOf = new Map(interviews.map((it) => [matchEpisode(it, episodes), it]).filter(([ep]) => ep));
+  for (const e of episodes) { e.it = writeUpOf.get(e); e.races = racesFor(e, races, e.it); }
+  const epHref = (e, root) => e.it ? `${root}interviews/${e.it.slug}/` : `${root}episodes/${e.slug}/`;
+  const epCard = (e, root) => card({ href: epHref(e, root), tile: e.tile, meta: [e.kind, fmtDate(e.date)].filter(Boolean).join(' · '), title: e.title });
+  const episodeTpl = await readFile(p('src', 'episode.html'), 'utf8');
+  const raceLinks = (list, root) => list.length ? `      <ul class="race-links">${list.map((r) => `<li><a href="${root}races/${esc(r.slug)}/">${esc(r.short)}</a></li>`).join('')}</ul>` : '';
+  const byDate = [...episodes].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  for (const e of episodes) {
+    if (e.it) continue;
+    const url = `${site}/episodes/${e.slug}/`;
+    const vid = videoForEpisode(e, videos)?.id;
+    const notes = (e.summary || []).length ? e.summary : [
+      `${e.kind === 'Social Club' ? 'The Social Club, the weekly cycling news show' : e.kind === 'Race Daily' ? 'Race Daily, our daily race coverage' : 'An interview episode'} of Stanley St. Social${e.date ? `, released ${fmtDate(e.date)}` : ''}.`,
+    ];
+    // More from the same race, else the same show; nearest in time first.
+    const pool = e.races.length ? byDate.filter((o) => o !== e && o.races?.some((r) => e.races.includes(r))) : byDate.filter((o) => o !== e && o.kind === e.kind);
+    const more = pool.sort((a, b) => Math.abs(Date.parse(a.date) - Date.parse(e.date)) - Math.abs(Date.parse(b.date) - Date.parse(e.date))).slice(0, 4);
+    const race = e.races[0];
+    const main = fill(episodeTpl, {
+      ...links, ROOT: '../../', TITLE: e.title,
+      KICKER: [e.kind, fmtDate(e.date), e.minutes ? `${e.minutes} min` : ''].filter(Boolean).join(' · '),
+      RACE_LINKS: raceLinks(e.races, '../../'),
+      LISTEN_URL: e.url || links.spotify, WATCH_URL: vid ? `https://www.youtube.com/watch?v=${vid}` : links.youtube,
+      VIDEO: videoHtml(vid, e.title),
+      NOTES: notes.map((t) => `      <p>${esc(t)}</p>`).join('\n'),
+      MORE_TITLE: race ? `More ${race.short}` : `More ${e.kind}`,
+      MORE_HREF: race ? `../../races/${race.slug}/` : '../', MORE_LINK: race ? `All ${race.short} episodes →` : 'All episodes →',
+      MORE: more.map((o) => epCard(o, '../../')).join('\n'),
+    }, ['RACE_LINKS', 'VIDEO', 'NOTES', 'MORE']);
+    const desc = metaCut((e.summary || []).join(' ') || `${e.title}: ${e.kind === 'Race Daily' ? 'race coverage' : e.kind === 'Social Club' ? 'the weekly cycling news show' : 'an interview'} on Stanley St. Social, the Australian cycling podcast with Max Gawn and Luke Plapp.`);
+    const ld = { '@context': 'https://schema.org', '@graph': [
+      {
+        '@type': 'PodcastEpisode', name: e.title, url, description: desc, inLanguage: 'en-AU',
+        ...(e.date ? { datePublished: e.date } : {}),
+        ...(e.minutes ? { timeRequired: `PT${e.minutes}M` } : {}),
+        ...(e.audio ? { associatedMedia: { '@type': 'MediaObject', contentUrl: e.audio } } : {}),
+        ...(e.races.length ? { about: e.races.map((r) => ({ '@type': 'SportsEvent', name: r.name })) } : {}),
+        partOfSeries: { '@type': 'PodcastSeries', name: 'Stanley St. Social', url: `${site}/` },
+        ...(vid ? { video: { '@type': 'VideoObject', name: e.title, description: desc, uploadDate: e.date, thumbnailUrl: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${vid}` } } : {}),
+      },
+      organization,
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Stanley St. Social', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Episodes', item: `${site}/episodes/` },
+        { '@type': 'ListItem', position: 3, name: e.title, item: url },
+      ] },
+    ] };
+    await writePage(`episodes/${e.slug}/index.html`, page('../../', {
+      TITLE: `${e.title} | Stanley St. Social`, OG_TITLE: e.title, OG_TYPE: 'article',
+      DESCRIPTION: desc, CANONICAL: url, MAIN: main, JSONLD: ldJson(ld),
+    }));
+    sitemap.push({ loc: url, lastmod: e.date });
+  }
+
+  // ---- race pages ----
+  const raceTpl = await readFile(p('src', 'race.html'), 'utf8');
+  const liveRaces = races.filter((r) => episodes.filter((e) => e.races.includes(r)).length >= 3);
+  for (const r of liveRaces) {
+    const list = byDate.filter((e) => e.races.includes(r));
+    const years = new Map();
+    for (const e of list) { const y = e.date ? e.date.slice(0, 4) : 'Earlier'; if (!years.has(y)) years.set(y, []); years.get(y).push(e); }
+    const url = `${site}/races/${r.slug}/`;
+    const main = fill(raceTpl, {
+      ...links, ROOT: '../../', NAME: r.name, EP_COUNT: list.length,
+      INTRO: r.intro.map((t) => `      <p class="article__dek">${esc(t)}</p>`).join('\n'),
+      YEARS: [...years].map(([y, eps]) => `<section class="section">\n  <div class="section__head"><h2 class="display">${esc(r.short)} ${esc(y)}</h2><span class="muted">(${eps.length})</span></div>\n  <div class="episodes">\n${eps.map((e) => epCard(e, '../../')).join('\n')}\n  </div>\n</section>`).join('\n'),
+    }, ['INTRO', 'YEARS']);
+    const ld = { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'CollectionPage', name: `${r.name} on Stanley St. Social`, url, description: r.metaDescription, inLanguage: 'en-AU',
+        about: { '@type': 'SportsEvent', name: r.name, alternateName: r.aka },
+        hasPart: list.slice(0, 50).map((e) => ({ '@type': 'PodcastEpisode', name: e.title, url: epHref(e, `${site}/`), ...(e.date ? { datePublished: e.date } : {}) })) },
+      organization,
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Stanley St. Social', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Races', item: `${site}/races/` },
+        { '@type': 'ListItem', position: 3, name: r.name, item: url },
+      ] },
+    ] };
+    await writePage(`races/${r.slug}/index.html`, page('../../', {
+      TITLE: r.title, OG_TITLE: `${r.name} | Stanley St. Social`, DESCRIPTION: r.metaDescription, CANONICAL: url, MAIN: main, JSONLD: ldJson(ld),
+    }));
+    sitemap.push({ loc: url, lastmod: list[0]?.date });
+  }
+  const racesMain = fill(await readFile(p('src', 'races.html'), 'utf8'), {
+    CARDS: liveRaces.map((r) => card({ href: `${r.slug}/`, tile: r.short, meta: `${episodes.filter((e) => e.races.includes(r)).length} episodes`, title: r.name })).join('\n'),
+  }, ['CARDS']);
+  await writePage('races/index.html', page('../', {
+    TITLE: 'Race coverage: Tour Down Under, Tour de France and more | Stanley St. Social',
+    OG_TITLE: 'Races on Stanley St. Social',
+    DESCRIPTION: 'Stanley St. Social race coverage: the Tour Down Under, Cadel Evans Great Ocean Road Race, Tour de France, Tour de France Femmes, Giro, Vuelta and Worlds.',
+    CANONICAL: `${site}/races/`, MAIN: racesMain,
+    JSONLD: ldJson({ '@context': 'https://schema.org', '@graph': [organization, { '@type': 'CollectionPage', name: 'Races', url: `${site}/races/` }] }),
+  }));
+  sitemap.push({ loc: `${site}/races/` });
+
   // ---- all episodes (the archive) ----
   // Every feed episode, plus any write-up whose episode isn't in the feed yet. Newest first, grouped by year.
-  const archive = episodes.map((e) => ({ ...e, it: interviewFor(e, interviews) }));
+  const archive = episodes.map((e) => ({ ...e }));
   for (const it of interviews) {
     if (!archive.some((a) => a.it === it)) archive.push({ title: `${it.guest}: ${it.headline}`, kind: 'Interview', date: it.published || it.recorded || '', url: '', it });
   }
@@ -384,12 +552,15 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
     return `      <li class="archive__row" data-kind="${esc(a.kind)}" data-text="${esc(text)}">
         <span class="archive__date">${esc(a.date ? fmtDate(a.date) : '')}</span>
         <span class="archive__kind">${esc(a.kind)}</span>
-        <span class="archive__title">${esc(a.title)}</span>
+        <span class="archive__title">${a.it ? `<a href="../interviews/${esc(a.it.slug)}/">${esc(a.title)}</a>` : a.slug ? `<a href="${esc(a.slug)}/">${esc(a.title)}</a>` : esc(a.title)}</span>
         <span class="archive__links">${read}${listen}</span>
       </li>`;
   };
   const years = [...byYear].map(([y, list]) => `  <div class="archive__year">\n    <h2 class="archive__yhead">${esc(y)} <span class="muted">(${list.length})</span></h2>\n    <ul class="archive__list">\n${list.map(row).join('\n')}\n    </ul>\n  </div>`).join('\n');
-  const archiveMain = fill(await readFile(p('src', 'episodes.html'), 'utf8'), { EPISODE_COUNT: archive.length, YEARS: years }, ['YEARS']);
+  const archiveMain = fill(await readFile(p('src', 'episodes.html'), 'utf8'), {
+    EPISODE_COUNT: archive.length, YEARS: years,
+    RACE_CHIPS: liveRaces.length ? `  <nav class="race-chips" aria-label="Browse by race">${liveRaces.map((r) => `<a href="../races/${esc(r.slug)}/">${esc(r.short)}</a>`).join('')}</nav>` : '',
+  }, ['YEARS', 'RACE_CHIPS']);
   await writePage('episodes/index.html', page('../', {
     TITLE: 'All episodes | Stanley St. Social (Stanley Street Social) cycling podcast',
     OG_TITLE: 'Every Stanley St. Social episode',
@@ -400,9 +571,9 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
 
   // ---- homepage ----
   const homeCards = episodes.slice(0, config.episodesOnHomepage || 8).map((e) => {
-    const it = interviewFor(e, interviews);
+    const it = e.it;
     return card({
-      href: it ? `interviews/${it.slug}/` : (e.url || links.spotify),
+      href: it ? `interviews/${it.slug}/` : `episodes/${e.slug}/`,
       tile: e.tile, meta: [e.kind, fmtDate(e.date)].filter(Boolean).join(' · '), title: e.title,
     });
   }).join('\n');
@@ -468,7 +639,7 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
   // Netlify: send every other domain we own to the main one, keeping the path.
   await writePage('_redirects', (config.redirectDomains || []).map((d) =>
     `https://${d}/* ${site}/:splat 301!`).join('\n') + '\n');
-  console.log(`Built home, ${interviews.length} interview pages and the interviews index.`);
+  console.log(`Built home, ${interviews.length} interview pages, ${episodes.filter((e) => !e.it).length} episode pages and ${liveRaces.length} race pages.`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await build();
