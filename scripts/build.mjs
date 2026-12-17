@@ -268,15 +268,40 @@ export function episodeSlugs(episodes) {
   }
 }
 // The YouTube upload of an episode: a full video posted within a day of it, with a similar title.
-const words = (t) => new Set(slugify(t).split('-').filter((w) => w.length > 3));
-export function videoForEpisode(e, videos) {
-  if (!e.date) return undefined;
-  const day = Date.parse(e.date);
-  const mine = words(e.title);
-  return videos.filter((v) => !v.short && v.published && Math.abs(Date.parse(v.published) - day) <= 864e5 * 1.5)
-    .map((v) => ({ v, n: [...words(v.title)].filter((w) => mine.has(w)).length }))
-    .sort((a, b) => b.n - a.n)[0]?.v;
+const STOP = new Set(['social', 'club', 'stage', 'recap', 'review', 'preview', 'tour', 'france', 'with', 'feat', 'that', 'this', 'from', 'what', 'your']);
+const words = (t) => new Set(slugify(t).split('-').filter((w) => w.length > 3 && !STOP.has(w)));
+// Pair episodes with their YouTube uploads by title words (and date, when YouTube gave us one).
+// Each video goes to at most one episode, best match first.
+export function assignVideos(episodes, videos, pinned = {}) {
+  const map = new Map(); const used = new Set();
+  for (const e of episodes) {
+    const key = Object.keys(pinned).find((k) => k !== '_note' && e.title.startsWith(k));
+    if (key && !used.has(pinned[key])) { map.set(e, pinned[key]); used.add(pinned[key]); }
+  }
+  const pairs = [];
+  for (const e of episodes) {
+    if (map.has(e)) continue;
+    const mine = words(e.title);
+    if (!mine.size) continue;
+    for (const v of videos) {
+      if (v.short || used.has(v.id)) continue;
+      const theirs = words(v.title);
+      const shared = [...theirs].filter((w) => mine.has(w)).length;
+      const days = v.published && e.date ? Math.abs(Date.parse(v.published) - Date.parse(e.date)) / 864e5 : null;
+      if (days !== null && days > 3) continue;
+      if (v.after && (e.date || '') < v.after) continue;
+      const ratio = shared / Math.min(mine.size, theirs.size || 1);
+      if ((shared >= 2 && ratio >= 0.5) || (shared >= 3 && ratio >= 0.4)) pairs.push({ e, v, score: ratio + shared / 100 + (days !== null ? 1 : 0) });
+      else if (days !== null && days <= 1.5 && shared >= 1) pairs.push({ e, v, score: 0.5 + shared / 100 });
+    }
+  }
+  for (const { e, v } of pairs.sort((a, b) => b.score - a.score)) {
+    if (map.has(e) || used.has(v.id)) continue;
+    map.set(e, v.id); used.add(v.id);
+  }
+  return map;
 }
+const watchButton = (vid, data) => vid ? `        <a class="btn btn--ghost" href="https://www.youtube.com/watch?v=${vid}" rel="noopener" data-event="Watch click" ${data}>Watch on YouTube</a>` : '';
 const metaCut = (t, n = 155) => t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
 
 async function build() {
@@ -294,6 +319,14 @@ async function build() {
   const videos = await refreshVideos();
   const races = await loadRaces();
   episodeSlugs(episodes);
+  // Older uploads the YouTube feed no longer lists (it only gives the latest 15).
+  try {
+    for (const [id, title] of JSON.parse(await readFile(p('data', 'youtube-archive.json'), 'utf8')))
+      if (!videos.some((v) => v.id === id)) videos.push({ id, title, short: false, after: '2026-03-01' }); // the channel's full uploads start in March 2026
+  } catch {}
+  let pinned = {};
+  try { pinned = JSON.parse(await readFile(p('data', 'video-overrides.json'), 'utf8')); } catch {}
+  const videoOf = assignVideos(episodes, videos, pinned);
   // An episode with a write-up is an interview: show the guest's name on its tile.
   for (const it of interviews) {
     const ep = matchEpisode(it, episodes);
@@ -377,16 +410,16 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
     const published = it.published || ep?.date || '';
     const url = `${site}/interviews/${it.slug}/`;
     const listenUrl = ep?.url || links.spotify;
-    const vid = youtubeId(it.youtube) || videoFor(it, videos)?.id;
+    const vid = youtubeId(it.youtube) || (matchEpisode(it, episodes) && videoOf.get(matchEpisode(it, episodes))) || videoFor(it, videos)?.id;
     if (it.youtube && !vid) throw new Error(`${it.slug}: couldn't read a YouTube video from "${it.youtube}"`);
     const main = fill(articleTpl, {
       ...links, ROOT: '../../', GUEST: it.guest, DATE_LABEL: published ? ` · ${fmtDate(published)}` : '',
       HEADLINE: it.headline, DEK: it.dek, LISTEN_URL: listenUrl,
-      WATCH_URL: vid ? `https://www.youtube.com/watch?v=${vid}` : links.youtube, VIDEO: videoHtml(vid, it.guest),
+      WATCH_BUTTON: watchButton(vid, `data-guest="${esc(it.guest)}"`), VIDEO: videoHtml(vid, it.guest),
       TOC: it.sections.map((s) => `        <li><a href="#${esc(s.id)}">${esc(s.heading)}</a></li>`).join('\n'),
       SECTIONS: it.sections.map(sectionHtml).join('\n'),
       MORE: related(it).map((o) => interviewCard(o, '../../')).join('\n'),
-    }, ['TOC', 'SECTIONS', 'MORE', 'VIDEO']);
+    }, ['TOC', 'SECTIONS', 'MORE', 'VIDEO', 'WATCH_BUTTON']);
     const ld = {
       '@context': 'https://schema.org',
       '@graph': [
@@ -450,7 +483,7 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
   for (const e of episodes) {
     if (e.it) continue;
     const url = `${site}/episodes/${e.slug}/`;
-    const vid = videoForEpisode(e, videos)?.id;
+    const vid = videoOf.get(e);
     const notes = (e.summary || []).length ? e.summary : [
       `${e.kind === 'Social Club' ? 'The Social Club, the weekly cycling news show' : e.kind === 'Race Daily' ? 'Race Daily, our daily race coverage' : 'An interview episode'} of Stanley St. Social${e.date ? `, released ${fmtDate(e.date)}` : ''}.`,
     ];
@@ -462,13 +495,13 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
       ...links, ROOT: '../../', TITLE: e.title,
       KICKER: [e.kind, fmtDate(e.date), e.minutes ? `${e.minutes} min` : ''].filter(Boolean).join(' · '),
       RACE_LINKS: raceLinks(e.races, '../../'),
-      LISTEN_URL: e.url || links.spotify, WATCH_URL: vid ? `https://www.youtube.com/watch?v=${vid}` : links.youtube,
+      LISTEN_URL: e.url || links.spotify, WATCH_BUTTON: watchButton(vid, `data-episode="${esc(e.title)}"`),
       VIDEO: videoHtml(vid, e.title),
       NOTES: notes.map((t) => `      <p>${esc(t)}</p>`).join('\n'),
       MORE_TITLE: race ? `More ${race.short}` : `More ${e.kind}`,
       MORE_HREF: race ? `../../races/${race.slug}/` : '../', MORE_LINK: race ? `All ${race.short} episodes →` : 'All episodes →',
       MORE: more.map((o) => epCard(o, '../../')).join('\n'),
-    }, ['RACE_LINKS', 'VIDEO', 'NOTES', 'MORE']);
+    }, ['RACE_LINKS', 'VIDEO', 'NOTES', 'MORE', 'WATCH_BUTTON']);
     const desc = metaCut((e.summary || []).filter((t) => t.length > 40).join(' ') || `${e.title}: ${e.kind === 'Race Daily' ? 'race coverage' : e.kind === 'Social Club' ? 'the weekly cycling news show' : 'an interview'} on Stanley St. Social, the Australian cycling podcast with Max Gawn and Luke Plapp.`);
     const ld = { '@context': 'https://schema.org', '@graph': [
       {
