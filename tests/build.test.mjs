@@ -55,6 +55,7 @@ test('Monday shows count as Social Club, recaps as Race Daily', () => {
   assert.equal(kindOf('Picnic PostNL lose their licence and cycling\'s big reform', new Date('Mon, 14 Dec 2026 18:57:23 GMT')), 'Social Club');
   assert.equal(kindOf('Del Toro Nearly Went Over the Edge | Stage 2 Recap | TDF 2026', new Date('Mon, 06 Jul 2026 10:00:00 GMT')), 'Race Daily');
   assert.equal(kindOf('Adam Hansen on GPS trackers, WADA and fixing cycling', new Date('Wed, 14 Oct 2026 10:00:00 GMT')), 'Interview');
+  assert.equal(kindOf('Trek Are a Watch: Max’s Top Five Transfers | Ciccone, Ganna', new Date('Wed, 14 Oct 2026 10:00:00 GMT')), 'Social Club');
 });
 
 test('YouTube feed parsing and matching a write-up to its video', async () => {

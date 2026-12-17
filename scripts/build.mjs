@@ -51,10 +51,11 @@ export function guestOf(title) {
 // News on Mondays, interviews on Wednesdays, daily race coverage.
 export function kindOf(title, date) {
   if (/social club/i.test(title)) return 'Social Club';
-  if (guestOf(title)) return 'Interview';
-  if (/\bstage \d+|race daily|rest day|recap|team sheet|unpack|\bday \d|preview|review|wash-?up|tour de france|\bgiro\b|vuelta|\btt\b/i.test(title)) return 'Race Daily';
+  if (guestOf(title) || /\binterview\b/i.test(title)) return 'Interview';
+  if (/\bstage \d+|race daily|rest day|recap|team sheet|unpack|\bday \d|preview|review|wash-?up|tour de france|\bgiro\b|vuelta|\btt\b|nationals|\bnats\b/i.test(title)) return 'Race Daily';
   const day = date instanceof Date && !isNaN(date) ? date.getUTCDay() : -1;
-  if (day === 3) return 'Interview'; // Wednesday
+  // Wednesday is interview day, unless the title is about the hosts (Max, Alex) or a data/news show.
+  if (day === 3 && !/\bmax\b|max[’']s|gawn|\balex\b|data file/i.test(title)) return 'Interview';
   return 'Social Club';
 }
 
@@ -217,6 +218,8 @@ async function build() {
     console.warn(`Feed not updated (${err.message}); using the saved episodes.`);
   }
   episodes ??= JSON.parse(await readFile(p('data', 'episodes.json'), 'utf8'));
+  // Re-sort saved episodes with the current rules, so a rule change applies everywhere.
+  for (const e of episodes) { e.kind = kindOf(e.title, new Date(e.date)); e.tile = tileOf(e.title, e.kind); }
   const interviews = await loadInterviews();
   const videos = await refreshVideos();
   // An episode with a write-up is an interview: show the guest's name on its tile.

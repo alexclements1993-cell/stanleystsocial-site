@@ -222,7 +222,7 @@ img { max-width: 100%; display: block; }
 
 /* cookie choice */
 .consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; max-width: 560px; background: var(--ink); color: var(--paper); padding: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 13px; line-height: 1.5; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
-.consent[hidden] { display: none; }
+.consent[hidden], .archive__row[hidden], .archive__year[hidden] { display: none; }
 .consent p { margin: 0; }
 .consent__btns { display: flex; gap: 8px; }
 .consent .btn { cursor: pointer; }
