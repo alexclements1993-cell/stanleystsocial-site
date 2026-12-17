@@ -435,7 +435,7 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
   await writePage('index.html', page('', {
     TITLE: 'Stanley St. Social (Stanley Street Social) | Cycling Podcast with Max Gawn & Luke Plapp',
     OG_TITLE: 'Stanley St. Social | Cycling News & Interviews',
-    DESCRIPTION: 'Stanley St. Social (Stanley Street Social) is the Australian cycling podcast with Max Gawn and Luke Plapp: the Social Club news show on Mondays, long-form interviews on Wednesdays, and race coverage from the Australian summer to the Tour de France.',
+    DESCRIPTION: 'The Australian cycling podcast with Max Gawn, Luke Plapp and Alex Clements. Cycling news on Mondays, interviews on Wednesdays, race coverage all summer.',
     CANONICAL: `${site}/`, MAIN: homeMain, JSONLD: ldJson(homeLd),
   }));
 
