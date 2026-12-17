@@ -1,13 +1,28 @@
 {
   "slug": "gerry-ryan",
   "guest": "Gerry Ryan",
-  "guestAka": ["Gerry", "Jayco owner", "GreenEDGE founder"],
-  "matchNames": ["Gerry Ryan"],
+  "guestAka": [
+    "Gerry",
+    "Jayco owner",
+    "GreenEDGE founder"
+  ],
+  "matchNames": [
+    "Gerry Ryan"
+  ],
   "recorded": "2026-04-14",
   "headline": "Fifty per cent character, fifty per cent ability",
   "dek": "Alex and Max sit down with Gerry Ryan, the man who funded Australian cycling's golden generation and built GreenEDGE. He talks about a $10,000 bet on Kathy Watt, the bus stuck under the Tour's finish gantry, a Cadillac for Cadel, and why he's a realist about winning the Tour.",
   "description": "Jayco owner Gerry Ryan on backing Kathy Watt, founding GreenEDGE, the Tour bus under the gantry, Cadel's Cadillac, team culture, budgets and growing the sport.",
-  "tags": ["Gerry Ryan", "GreenEDGE", "Jayco AlUla", "Australian cycling", "Kathy Watt", "Cadel Evans", "Backstage Pass", "Max Gawn"],
+  "tags": [
+    "Gerry Ryan",
+    "GreenEDGE",
+    "Jayco AlUla",
+    "Australian cycling",
+    "Kathy Watt",
+    "Cadel Evans",
+    "Backstage Pass",
+    "Max Gawn"
+  ],
   "sections": [
     {
       "heading": "Bendigo and a bike he couldn't ride",
@@ -29,7 +44,10 @@
         "Gerry once asked Shayne Bannan what it would take for Australians to win Olympic gold in cycling. 'Money,' Bannan said, so Gerry funded a program. Years later, sitting in the grandstand in Paris on the last day of the Tour and seeing Australian flags everywhere, he rang Bannan the next day about starting a team. It took 18 months to get the licence, the riders and the points.",
         "To bond a squad that was 50 per cent international, they brought everyone to Australia: a scrum with the Melbourne Storm, a studio session recording Tom Petty's 'I Won't Back Down' with Molly Meldrum (two and a half hours later the riders thought they were rock stars), and Ron Barassi talking about winning on the MCG. At the first press conference a journalist asked what they'd do if they didn't win. Then Simon Gerrans won. Gerry's other idea was to engage fans while the wins came, which became Dan Jones's Backstage Pass videos."
       ],
-      "quote": { "text": "We didn't take ourselves seriously, but we took the job seriously, and that's the difference.", "by": "Gerry Ryan" }
+      "quote": {
+        "text": "We didn't take ourselves seriously, but we took the job seriously, and that's the difference.",
+        "by": "Gerry Ryan"
+      }
     },
     {
       "heading": "The bus under the gantry",
@@ -37,7 +55,10 @@
         "On the opening stage of the 2013 Tour, Gerry wanted the bus at the finish because Matthew Goss could win. The hotel was 7 km away, the inexperienced driver was waved through, and the bus jammed under the finish gantry with Robbie McEwen on board. Neil Stephens told them to let the tyres down, and the driver reversed it out just in time.",
         "ASO fined the team around $2,500, which Gerry calls the best money he ever spent. An air-conditioning company offered a free unit, and the Tour made the front page of The New York Times. Bannan joked that they'd better win a stage, or they'd be the first team thrown off the Tour without doping. The team won the team time trial, Gerrans wore yellow for four days, and he handed it to Daryl Impey, the first South African to wear it."
       ],
-      "quote": { "text": "Out of crisis comes opportunity.", "by": "Gerry Ryan" }
+      "quote": {
+        "text": "Out of crisis comes opportunity.",
+        "by": "Gerry Ryan"
+      }
     },
     {
       "heading": "A Cadillac for Cadel",
@@ -67,5 +88,6 @@
         "He is critical of Australian cycling's pathways, saying not enough has been done in recent years to get kids on bikes and racing, unlike the AFL and NRL. His children joke about their inheritance going out the door. Eddie McGuire once pointed out a Collins Street tower Gerry could have owned instead. Gerry says what he has always wanted is to make a difference in people's lives."
       ]
     }
-  ]
+  ],
+  "metaDescription": "Gerry Ryan interview on the Stanley St. Social cycling podcast: the Jayco AlUla owner on founding GreenEDGE, Cadel Evans and Australian cycling."
 }

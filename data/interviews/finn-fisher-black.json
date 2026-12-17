@@ -1,13 +1,30 @@
 {
   "slug": "finn-fisher-black",
   "guest": "Finn Fisher-Black",
-  "guestAka": ["Finn", "Fisher-Black", "Finn Fisher Black"],
-  "matchNames": ["Finn Fisher-Black", "Finn Fisher Black"],
+  "guestAka": [
+    "Finn",
+    "Fisher-Black",
+    "Finn Fisher Black"
+  ],
+  "matchNames": [
+    "Finn Fisher-Black",
+    "Finn Fisher Black"
+  ],
   "recorded": "2026-06-05",
   "headline": "A world record on cornflakes",
   "dek": "Years ago, Alex and Campbell commentated Finn Fisher-Black's junior road race from the back of a ute, and he rode off the front from the start, leaving them with nothing to say. The New Zealander, now at Red Bull–Bora–Hansgrohe, talks about his junior pursuit world record, leaving Visma for UAE, a broken leg that made everything click, and lifting too many weights.",
   "description": "Red Bull-Bora's Finn Fisher-Black on his junior pursuit world record, joining Visma at 18, UAE and Pogačar, breaking his leg, overdoing the gym and wanting to win.",
-  "tags": ["Finn Fisher-Black", "Red Bull-Bora-Hansgrohe", "UAE Team Emirates", "Visma", "track cycling", "individual pursuit", "New Zealand", "Tour Down Under", "Remco Evenepoel"],
+  "tags": [
+    "Finn Fisher-Black",
+    "Red Bull-Bora-Hansgrohe",
+    "UAE Team Emirates",
+    "Visma",
+    "track cycling",
+    "individual pursuit",
+    "New Zealand",
+    "Tour Down Under",
+    "Remco Evenepoel"
+  ],
   "sections": [
     {
       "heading": "Commentated from the back of a ute",
@@ -22,7 +39,10 @@
         "Finn had already won a junior world title in the team pursuit with New Zealand when he broke the junior individual pursuit world record at nationals in Cambridge, aged about 17. A week earlier his personal best had been four seconds slower; suddenly he went four seconds faster. Looking up at the timing board, he couldn't believe it.",
         "He did it 'on cornflakes', he says: no testing, no aero work, on the same bike he used for every race. The record has since been well beaten by much faster young riders, but it's still one of his favourite moments, and he'd love to have a crack at the elite 4 km late in his career. A week later he was sick at a track carnival in Bundaberg and lost every race, with everyone expecting him to win."
       ],
-      "quote": { "text": "You feel like you've done something no one else has ever done. On top of the world.", "by": "Finn Fisher-Black" }
+      "quote": {
+        "text": "You feel like you've done something no one else has ever done. On top of the world.",
+        "by": "Finn Fisher-Black"
+      }
     },
     {
       "heading": "From an email to the Netherlands",
@@ -58,7 +78,10 @@
         "Finn's start at Red Bull was strong: third at the Tour Down Under and sixth at the UAE Tour, chasing punchy stage races with time bonuses. He's learned a lot about finishing, and has lost sleep over badly timed sprints, because centimetres separate first from third. So he worked on his sprint. He got obsessed with single-leg squats and leg presses, and started this year's Tour Down Under about four kilos heavier.",
         "He set sprint records but couldn't climb. On the Corkscrew he lasted about five minutes before he was cooked, seeing 600 watts every time he looked down. He went cold turkey on the gym six months ago, is back to race weight, and now does short sprints at altitude at the end of rides. He says the gym is addictive: you feel better every day and keep adding another plate."
       ],
-      "quote": { "text": "Every day you go to the gym, you feel a bit better and then chuck another plate on.", "by": "Finn Fisher-Black" }
+      "quote": {
+        "text": "Every day you go to the gym, you feel a bit better and then chuck another plate on.",
+        "by": "Finn Fisher-Black"
+      }
     },
     {
       "heading": "Working for Remco, and the killer instinct",
@@ -74,5 +97,6 @@
         "GC is too far off, he admits. After about 20 minutes of climbing he starts to fade, so he's focusing on climbs under 20 minutes, Grand Tour stage wins and helping GC leaders, which he finds rewarding. He enjoys the Red Bull name: when someone who doesn't follow cycling asks who he rides for, they immediately assume the team is good."
       ]
     }
-  ]
+  ],
+  "metaDescription": "Finn Fisher-Black interview on the Stanley St. Social cycling podcast: Red Bull-Bora, UAE and Pogačar, Visma and his pursuit world record."
 }

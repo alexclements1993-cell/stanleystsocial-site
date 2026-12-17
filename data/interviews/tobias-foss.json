@@ -1,14 +1,30 @@
 {
   "slug": "tobias-foss",
   "guest": "Tobias Foss",
-  "guestAka": ["Foss", "Tobias Svendsen Foss"],
-  "matchNames": ["Tobias Foss", "Tobias Svendsen Foss"],
+  "guestAka": [
+    "Foss",
+    "Tobias Svendsen Foss"
+  ],
+  "matchNames": [
+    "Tobias Foss",
+    "Tobias Svendsen Foss"
+  ],
   "recorded": "2026-05-27",
   "reviewNote": "His illness is described in general terms only; the diagnosis he named and a mention of family mental health are left out. Add the diagnosis back if Alex is comfortable with it.",
   "headline": "Keep knocking on the door",
   "dek": "Ineos Grenadiers' Tobias Foss joins Alex from Andorra on his 29th birthday. He talks about a childhood racing the school bus up the hill, Norway's unwritten rules, the Wollongong world title his new girlfriend found out about from her phone, illness setbacks, and double-session days.",
   "description": "Ineos rider Tobias Foss on growing up near Lillehammer, Uno-X's impact on Norway, winning the Wollongong Worlds TT, illness setbacks, Brailsford's return and training.",
-  "tags": ["Tobias Foss", "Ineos Grenadiers", "World Championships", "Wollongong", "time trial", "Norway", "Uno-X", "Dave Brailsford", "Tour de l'Avenir"],
+  "tags": [
+    "Tobias Foss",
+    "Ineos Grenadiers",
+    "World Championships",
+    "Wollongong",
+    "time trial",
+    "Norway",
+    "Uno-X",
+    "Dave Brailsford",
+    "Tour de l'Avenir"
+  ],
   "sections": [
     {
       "heading": "Cows for neighbours",
@@ -23,7 +39,10 @@
         "Childhood was active by default. There was almost an hour of free time between classes spent playing outside year-round, and dinner at around four so there was time for sport afterwards. Tobias rode the 2 km home from school up a climb of five or six per cent, racing the bus. By sixth or seventh grade he could beat it, because the bus had to stop.",
         "He didn't start cycling until 13 or 14. Summers were football, winters were biathlon and skiing, and he says he was a terrible shot. He thinks that mix of sports makes Norwegians more robust and well-rounded than riders who have only cycled since they were eight. His first bike was borrowed from Lillehammer Cycle Club's pool of simple bikes for kids, and his dad, who rode the 550 km Trondheim–Oslo, drove him to races around Norway and Sweden. As a kid he and his friends even ran their own Tour de Vingrom, complete with leader's jerseys."
       ],
-      "quote": { "text": "I wasn't a born winner, that's for sure, and I still don't win too often.", "by": "Tobias Foss" }
+      "quote": {
+        "text": "I wasn't a born winner, that's for sure, and I still don't win too often.",
+        "by": "Tobias Foss"
+      }
     },
     {
       "heading": "Norway's unwritten rules",
@@ -52,7 +71,10 @@
         "Tobias had met his now-fiancée a few months earlier, at a bar in his hometown after the Giro. He'd played it very low-key, telling her he rode his bike and made a living from it. The race finished around 8 am Norwegian time. She'd been out the night before, and woke up hungover to a phone full of news that the guy she'd just started dating was world champion.",
         "He was as surprised as she was, and says it felt like a fever dream. At home almost nobody cared, and his youngest sister makes sure he stays grounded. Internationally, though, it gave him proof that he could be a weapon in time trials. Illness then limited how much he got to race in the rainbow jersey the following year."
       ],
-      "quote": { "text": "It almost felt like a dream, or like I was going mentally insane, imagining this whole thing.", "by": "Tobias Foss" }
+      "quote": {
+        "text": "It almost felt like a dream, or like I was going mentally insane, imagining this whole thing.",
+        "by": "Tobias Foss"
+      }
     },
     {
       "heading": "Setbacks at Ineos",
@@ -75,5 +97,6 @@
         "These days Tobias rides for the process of becoming a better version of himself every day. Between watch data, power files and food tracking, a team can now see almost everything a rider does, and he thinks it's important to remember the human behind the rider. This off-season he wants to put the Garmin in his pocket and go mountain biking for fun."
       ]
     }
-  ]
+  ],
+  "metaDescription": "Tobias Foss interview on the Stanley St. Social cycling podcast: Ineos Grenadiers, his Wollongong Worlds time trial title, Uno-X and Norway."
 }

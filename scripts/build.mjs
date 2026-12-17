@@ -341,7 +341,7 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
     await writePage(`interviews/${it.slug}/index.html`, page('../../', {
       TITLE: `${it.guest}: ${it.headline} | Stanley St. Social`,
       OG_TITLE: `${it.guest}: ${it.headline}`, OG_TYPE: 'article',
-      DESCRIPTION: it.description, CANONICAL: url, MAIN: main, JSONLD: ldJson(ld),
+      DESCRIPTION: it.metaDescription || it.description, CANONICAL: url, MAIN: main, JSONLD: ldJson(ld),
     }));
     sitemap.push({ loc: url, lastmod: it.updated || published || it.recorded });
   }
@@ -353,7 +353,7 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
   await writePage('interviews/index.html', page('../', {
     TITLE: 'Interviews | Stanley St. Social (Stanley Street Social) cycling podcast',
     OG_TITLE: 'Stanley St. Social interviews',
-    DESCRIPTION: `Long-form cycling interviews from the Stanley St. Social podcast, written up: ${interviews.slice(0, 5).map((i) => i.guest).join(', ')} and more.`,
+    DESCRIPTION: `Cycling interviews from the Stanley St. Social podcast with Max Gawn and Luke Plapp: ${interviews.slice(0, 4).map((i) => i.guest).join(', ')} and more.`,
     CANONICAL: `${site}/interviews/`, MAIN: indexMain,
     JSONLD: ldJson({ '@context': 'https://schema.org', '@graph': [organization, {
       '@type': 'CollectionPage', name: 'Interviews', url: `${site}/interviews/`,
@@ -390,7 +390,7 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
   await writePage('episodes/index.html', page('../', {
     TITLE: 'All episodes | Stanley St. Social (Stanley Street Social) cycling podcast',
     OG_TITLE: 'Every Stanley St. Social episode',
-    DESCRIPTION: 'Every episode of Stanley St. Social, the Australian cycling podcast with Max Gawn and Luke Plapp: interviews, the Social Club news show and race coverage from the Australian summer to the Tour de France.',
+    DESCRIPTION: 'Every episode of Stanley St. Social, the Australian cycling podcast with Max Gawn and Luke Plapp: cycling news, interviews and Tour Down Under coverage.',
     CANONICAL: `${site}/episodes/`, MAIN: archiveMain,
     JSONLD: ldJson({ '@context': 'https://schema.org', '@graph': [organization, { '@type': 'CollectionPage', name: 'All episodes', url: `${site}/episodes/` }] }),
   }));

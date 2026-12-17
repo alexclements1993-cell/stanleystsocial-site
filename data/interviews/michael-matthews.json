@@ -1,14 +1,31 @@
 {
   "slug": "michael-matthews",
   "guest": "Michael Matthews",
-  "guestAka": ["Bling", "Bling Matthews", "Michael 'Bling' Matthews"],
-  "matchNames": ["Michael Matthews", "Bling"],
+  "guestAka": [
+    "Bling",
+    "Bling Matthews",
+    "Michael 'Bling' Matthews"
+  ],
+  "matchNames": [
+    "Michael Matthews",
+    "Bling"
+  ],
   "recorded": "2026-09-10",
   "reviewNote": "Bling spoke about a hard spell late in his Sunweb years and about his health. Both are kept brief here. Check the Worlds section against what happened after recording.",
   "headline": "From motocross kid to the man nobody saw coming",
   "dek": "Michael 'Bling' Matthews on how he got his nickname, meeting Kobe Bryant in a hotel lift, his world title as an under-23, the Tour stage he couldn't contest with broken ribs and then won, the 2017 green jersey, going home to GreenEDGE, and still chasing the rainbow jersey at 35.",
   "description": "Michael 'Bling' Matthews on his nickname, meeting Kobe Bryant, Tour stage wins, the 2017 green jersey, Gerry Ryan, GreenEDGE culture and chasing the Worlds at 35.",
-  "tags": ["Michael Matthews", "Bling", "GreenEDGE", "Jayco AlUla", "Team Sunweb", "green jersey", "Tour de France", "World Championships", "Canberra"],
+  "tags": [
+    "Michael Matthews",
+    "Bling",
+    "GreenEDGE",
+    "Jayco AlUla",
+    "Team Sunweb",
+    "green jersey",
+    "Tour de France",
+    "World Championships",
+    "Canberra"
+  ],
   "sections": [
     {
       "heading": "How Bling got his name",
@@ -16,7 +33,10 @@
         "Bling came to cycling from motocross. His mum ran a hairdressing salon at home, so he had every hairstyle you can imagine. He turned up to his first track event straight from public school, with jeans low, a huge belt buckle and wild hair, among private-school kids with beautiful bikes and parents watching. One of the other dads said he was going to call him Bling. He was 16, and the name stuck.",
         "He says it felt like someone finally saw him for who he was: different, and that was fine. His hero was Michael Jordan, but the player he saw himself in was Allen Iverson, the cornrows and street-ball style in an NBA full of conventional players."
       ],
-      "quote": { "text": "Finally someone saw me for who I am. I'm different. Not in a good way or a bad way, but I am who I am.", "by": "Michael Matthews" }
+      "quote": {
+        "text": "Finally someone saw me for who I am. I'm different. Not in a good way or a bad way, but I am who I am.",
+        "by": "Michael Matthews"
+      }
     },
     {
       "heading": "Canberra and the hour of power",
@@ -38,7 +58,10 @@
         "In his first pro year, after a bad sprint at the Tour of California, Bling was heading to his room at the Ritz-Carlton next to the Staples Center, still in full kit and planning to throw his helmet across the room. The lift doors opened on Kobe Bryant. Bling asked if he was who he thought he was. Kobe asked who that was, said yes, shook his hand, asked how the race went and told him to keep working.",
         "He has no photo. His phone was upstairs. He has told the story only a handful of times, and since Kobe's death it feels almost like a dream. He thinks about it when fans approach him. At this year's Tour he spent time after the team time trial with a young girl whose late grandfather had been a big fan, because he knows what 30 seconds can mean to someone."
       ],
-      "quote": { "text": "He's like, 'Keep working, buddy, and you'll get there. I believe in you.'", "by": "Michael Matthews, on Kobe Bryant" }
+      "quote": {
+        "text": "He's like, 'Keep working, buddy, and you'll get there. I believe in you.'",
+        "by": "Michael Matthews, on Kobe Bryant"
+      }
     },
     {
       "heading": "Twenty-one, rich, famous and living in Belgium",
@@ -67,7 +90,10 @@
         "Bling's first Tour stage win came in 2016, on the day after the rest day out of Andorra. The team doctor had him on a turbo trainer in the bathroom with all his jackets on during the rest day, which everyone thought was strange. The next morning he flew up the opening climb, crossed the top with Vincenzo Nibali, and followed him down a descent in thick fog, figuring that if Nibali crashed he'd crash too.",
         "Teammates Luke Durbridge and Daryl Impey joined in the break, with Peter Sagan, Greg Van Avermaet and Edvald Boasson Hagen also there. Director Matt Wilson laid out the plan calmly, as if it had already happened, and it played out exactly. Bling says his biggest wins, including the under-23 Worlds, came when he stopped thinking and just reacted. He calls it an out-of-body experience, and wishes it happened more often."
       ],
-      "quote": { "text": "When I've won my biggest races, I just let my instinct take over. When I've lost my biggest races, that's what I didn't do.", "by": "Michael Matthews" }
+      "quote": {
+        "text": "When I've won my biggest races, I just let my instinct take over. When I've lost my biggest races, that's what I didn't do.",
+        "by": "Michael Matthews"
+      }
     },
     {
       "heading": "Green at Sunweb",
@@ -89,7 +115,11 @@
         "Bling has stood on the elite Worlds podium three times. At almost 36 he says his power numbers are the best they've ever been, and with Kat and his daughter he has given everything to keep going, despite a lung embolism last year and a crash before Paris–Nice this year that broke both arms and fractured his face. He won in January before that crash.",
         "This year's Worlds are in Montreal, on the course of a race he has won, in the country where he has won Quebec three times. He wants to go there as the underdog rather than the favourite. Next year's course looks too hilly for him. As for coming home to race in Australia in January, he says ask the boss. He's always stayed in Europe through winter to prepare for the Classics, but would love to meet Australian fans and show them he's a real person, not a myth."
       ],
-      "quote": { "text": "I want to look my wife and daughter in the eyes and say I gave my best.", "by": "Michael Matthews" }
+      "quote": {
+        "text": "I want to look my wife and daughter in the eyes and say I gave my best.",
+        "by": "Michael Matthews"
+      }
     }
-  ]
+  ],
+  "metaDescription": "Michael Matthews interview on the Stanley St. Social cycling podcast: Bling on the Tour de France green jersey, GreenEDGE, Jayco and the Worlds."
 }

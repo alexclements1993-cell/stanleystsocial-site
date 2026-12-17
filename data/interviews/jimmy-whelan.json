@@ -1,13 +1,30 @@
 {
   "slug": "jimmy-whelan",
   "guest": "Jimmy Whelan",
-  "guestAka": ["Jimmy", "James Whelan", "Whelan"],
-  "matchNames": ["Jimmy Whelan", "James Whelan"],
+  "guestAka": [
+    "Jimmy",
+    "James Whelan",
+    "Whelan"
+  ],
+  "matchNames": [
+    "Jimmy Whelan",
+    "James Whelan"
+  ],
   "recorded": "2026-06-24",
   "headline": "From the peloton to pro runner",
   "dek": "On his third appearance on the show, Jimmy Whelan, a former EF and Q36.5 rider and now a professional runner with Salomon, talks about the crash that ended his cycling career, the treadmill session that went viral, running 200 km a week, and why life without a bike feels like a holiday.",
   "description": "Former EF pro Jimmy Whelan on leaving cycling, becoming a professional runner, treadmill heat training, 200 km weeks, running sponsorships and chasing the LA Olympics.",
-  "tags": ["Jimmy Whelan", "running", "marathon", "EF Education", "Q36.5", "Salomon", "Volta a Portugal", "treadmill training", "LA 2028"],
+  "tags": [
+    "Jimmy Whelan",
+    "running",
+    "marathon",
+    "EF Education",
+    "Q36.5",
+    "Salomon",
+    "Volta a Portugal",
+    "treadmill training",
+    "LA 2028"
+  ],
   "sections": [
     {
       "heading": "Back in Andorra without a bike",
@@ -29,7 +46,10 @@
         "Jimmy gave himself a deadline. He signed for a Portuguese team and decided that if he wasn't pro again after the Volta a Portugal in August, his career was over. He trained at altitude, got very fit, and won the queen stage. At the bottom of the final climb, with seven riders left, he got goosebumps because he knew one attack held at threshold would do it. He's not an emotional person, but he yelled and cried crossing the line.",
         "That win got him a one-year contract at Q36.5. He was the fittest rider at his first race in Valencia but still couldn't use it in the bunch. In his final year, after four weeks at altitude, he crashed on stage 1 of the Dauphiné and found himself in hospital again, on a one-year deal. Across four years he'd had about one year of paid work. He says the experience was worth it but the stress wasn't."
       ],
-      "quote": { "text": "If I'm 70 and the doctor says something's not quite right, I know why. It was from that time in my life.", "by": "Jimmy Whelan" }
+      "quote": {
+        "text": "If I'm 70 and the doctor says something's not quite right, I know why. It was from that time in my life.",
+        "by": "Jimmy Whelan"
+      }
     },
     {
       "heading": "Twenty 400s on a treadmill",
@@ -58,7 +78,10 @@
         "Jimmy picked Salomon partly for flexibility. Other brands would have required him to live and train with their group, while Salomon lets him do his own thing. He works remotely with coach Andy Henderson in Leeds, who gives him a long leash that can be reeled in. Unlike cycling's rigid plans that had to be ticked off, running needs constant adjustment, because if you train tired, you get injured.",
         "He turns up at the track alone with a tote bag, and he loves the simplicity. Cycling, he thinks, has become over-complicated, with too much money and too many people around the riders, even if that support is what keeps teams in the WorldTour. At races, he's there only to race, not to ride for points or wait for his legs on day six."
       ],
-      "quote": { "text": "The best athletes in the world are doing very simple things.", "by": "Jimmy Whelan" }
+      "quote": {
+        "text": "The best athletes in the world are doing very simple things.",
+        "by": "Jimmy Whelan"
+      }
     },
     {
       "heading": "Testing, and what's next",
@@ -67,5 +90,6 @@
         "His marathon debut comes later this year, and he's weighing a home race in Melbourne against what his sponsor wants. He's aiming for the LA Olympics in 2028, and perhaps Brisbane in 2032. His advice for anyone who wants to run a faster marathon: get good shoes, run as much as you can, do two workouts a week, and don't overcomplicate it."
       ]
     }
-  ]
+  ],
+  "metaDescription": "Jimmy Whelan interview on the Stanley St. Social cycling podcast: from EF pro cyclist to professional runner, marathon training and LA 2028."
 }

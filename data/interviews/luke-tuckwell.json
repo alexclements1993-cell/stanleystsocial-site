@@ -1,14 +1,29 @@
 {
   "slug": "luke-tuckwell",
   "guest": "Luke Tuckwell",
-  "guestAka": ["Tuckwell", "Tucky"],
-  "matchNames": ["Luke Tuckwell"],
+  "guestAka": [
+    "Tuckwell",
+    "Tucky"
+  ],
+  "matchNames": [
+    "Luke Tuckwell"
+  ],
   "recorded": "2026-09-20",
   "reviewNote": "Check the recording date (it's taken from the Riverside 'Sept 2026' label). References to another rider's crash are left out.",
   "headline": "Riding behind Roglič for three weeks",
   "dek": "Days before his first elite World Championships, Red Bull–Bora–Hansgrohe neo-pro Luke Tuckwell sits down with Alex in Andorra. He talks about a message from Simon Clarke that started it all, losing the Baby Giro in the final days, Red Bull's athlete performance centre, and a first Grand Tour spent on Primož Roglič's wheel in 45-degree heat.",
   "description": "Red Bull–Bora neo-pro Luke Tuckwell on going to Italy at 18, the Baby Giro, Red Bull's performance centre, his first Vuelta with Primož Roglič and his first elite Worlds.",
-  "tags": ["Luke Tuckwell", "Red Bull-Bora-Hansgrohe", "Primož Roglič", "Vuelta a España", "Giro Next Gen", "Baby Giro", "World Championships", "Simon Clarke", "Andorra"],
+  "tags": [
+    "Luke Tuckwell",
+    "Red Bull-Bora-Hansgrohe",
+    "Primož Roglič",
+    "Vuelta a España",
+    "Giro Next Gen",
+    "Baby Giro",
+    "World Championships",
+    "Simon Clarke",
+    "Andorra"
+  ],
   "sections": [
     {
       "heading": "A message from Simon Clarke",
@@ -16,7 +31,10 @@
         "Luke has wanted to ride the Tour de France since he was eight. In November 2021, Simon Clarke messaged him out of the blue: he'd been riding well in Australia, and there was an opportunity with an Italian team. Luke said yes before even telling his parents. He missed a whole term of his final year of school to go.",
         "The emails had been in English. When he arrived, almost nobody spoke English, and the team was very relaxed while Luke is very structured. He'd have jumped into any taxi to the airport in the first week, and Clarke spent hours on the phone sorting out things like a SIM card. Then, in his first race in Europe, he attacked from the back of an unfamiliar Italian peloton, nobody followed, and he won solo."
       ],
-      "quote": { "text": "Either this experience will make you or it'll break you.", "by": "Simon Clarke, as Luke Tuckwell remembers it" }
+      "quote": {
+        "text": "Either this experience will make you or it'll break you.",
+        "by": "Simon Clarke, as Luke Tuckwell remembers it"
+      }
     },
     {
       "heading": "Go where you suit",
@@ -59,7 +77,10 @@
         "At his first team camp, Luke was in the same restaurant as Roglič and Jai Hindley. When Remco Evenepoel arrived, a teammate kept nudging him to look, and Luke reminded him they were colleagues now, not fans. Luke says the stars are just normal guys, though Evenepoel has an aura.",
         "Racing Catalunya alongside Evenepoel, Hindley and Florian Lipowitz lifted his level. Then came his first Grand Tour, the Vuelta, with Roglič. Unlike most leaders, Roglič preferred Luke behind him, which let Luke watch where he spent and saved energy. By the last week they didn't need to talk. Other teams moved aside in the feed zones so Luke could reach him with bottles and ice."
       ],
-      "quote": { "text": "He was the most relaxed person I have ever seen in a race.", "by": "Luke Tuckwell" }
+      "quote": {
+        "text": "He was the most relaxed person I have ever seen in a race.",
+        "by": "Luke Tuckwell"
+      }
     },
     {
       "heading": "Forty-five degrees and no shade",
@@ -75,5 +96,6 @@
         "Only six of more than 20 Australian men pros are going, and without one superstar he thinks chaos suits a united team that can keep putting riders into moves. After three Worlds courses that won't suit him, he expects a new group of young Australians to have their turn."
       ]
     }
-  ]
+  ],
+  "metaDescription": "Luke Tuckwell interview on the Stanley St. Social cycling podcast: Red Bull-Bora, his first Vuelta a España with Primož Roglič and the Baby Giro."
 }

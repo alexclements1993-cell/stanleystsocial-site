@@ -1,13 +1,32 @@
 {
   "slug": "koen-de-kort",
   "guest": "Koen de Kort",
-  "guestAka": ["Koen", "Kuhn", "de Kort", "Lidl-Trek head of technical and innovation"],
-  "matchNames": ["Koen de Kort", "Koen De Kort"],
+  "guestAka": [
+    "Koen",
+    "Kuhn",
+    "de Kort",
+    "Lidl-Trek head of technical and innovation"
+  ],
+  "matchNames": [
+    "Koen de Kort",
+    "Koen De Kort"
+  ],
   "recorded": "2026-04-19",
   "headline": "Which gap? I never saw it",
   "dek": "Koen de Kort, Max's longtime source on the ground, finally comes on the show. The former lead-out man and now Lidl-Trek's head of technical and innovation talks about John Degenkolb's huge 2015, the TDU party years, chasing watts in skinsuits and why so many riders punctured at Roubaix.",
   "description": "Lidl-Trek's Koen de Kort on leading out Degenkolb, the old TDU, aero testing, custom skinsuits, the Roubaix punctures, tyre limits and the UCI rule he'd change.",
-  "tags": ["Koen de Kort", "Lidl-Trek", "John Degenkolb", "aerodynamics", "skinsuits", "Paris-Roubaix", "tyres", "Tour Down Under", "Mads Pedersen", "Max Gawn"],
+  "tags": [
+    "Koen de Kort",
+    "Lidl-Trek",
+    "John Degenkolb",
+    "aerodynamics",
+    "skinsuits",
+    "Paris-Roubaix",
+    "tyres",
+    "Tour Down Under",
+    "Mads Pedersen",
+    "Max Gawn"
+  ],
   "sections": [
     {
       "heading": "Max's man on the ground",
@@ -22,7 +41,10 @@
         "Over 17 years as a pro, Koen rode 43 Classics and 18 Grand Tours. Leading out Marcel Kittel, he was usually second-last man, because he lacked the top-end speed for pure bunch sprints. When John Degenkolb arrived, Koen trained his climbing so he could survive the same hard courses as John, and became his last man. In 2015 he was there until the Poggio when Degenkolb won Milan–San Remo, made the front 15 riders at Flanders, then watched John win Roubaix. Degenkolb invited every teammate who finished onto the podium in the velodrome.",
         "Kittel liked to stay in charge and shout commands forward. Degenkolb trusted Koen completely. On a motor-racing circuit at Paris–Nice, Koen sent the team early to close a gap when Sky attacked, just made it, and Degenkolb won from his wheel. Afterwards Koen said he couldn't believe they had closed the gap. Degenkolb asked which gap: his job was to sit on Koen's wheel and sprint when he swung off."
       ],
-      "quote": { "text": "One of the only things I still miss from being a pro is that living-in-the-moment thing.", "by": "Koen de Kort" }
+      "quote": {
+        "text": "One of the only things I still miss from being a pro is that living-in-the-moment thing.",
+        "by": "Koen de Kort"
+      }
     },
     {
       "heading": "When TDU was a party",
@@ -51,7 +73,10 @@
         "Koen says it was the riders, not the tyres. On reconnaissance rides there are almost no punctures, because riders choose their lines and unweight over bad cobbles. At race speed, on the limit for hours, they just follow the wheel. Rain the day before followed by warm wind left no mud or dust, so riders spread across grass and gravel with sharp rocks. Punctures hit every team, brand and tyre width.",
         "Lidl-Trek used a new inflatable insert, which is lighter and keeps the tyre on the rim long enough to stop safely. They had about an average number of punctures but no crashes caused by them in any category. Next they'll test even wider tyres at higher pressure. Teams are already near the UCI's 700 mm limit on wheel-and-tyre diameter, which the UCI reminded them about days before Roubaix."
       ],
-      "quote": { "text": "User error, always user error.", "by": "Koen de Kort" }
+      "quote": {
+        "text": "User error, always user error.",
+        "by": "Koen de Kort"
+      }
     },
     {
       "heading": "Who's leading the tech race",
@@ -74,5 +99,6 @@
         "His favourite race is the Tour of Flanders, which he hasn't missed in about 20 years. This year he was handing out wheels and bottles on the Kruisberg, not drinking in a VIP tent. He likes the Australian summer more than the European one, and his advice for Alex and Max on Beach Road is fast tyres, an aero suit and helmet, and a better tuck."
       ]
     }
-  ]
+  ],
+  "metaDescription": "Koen de Kort interview on the Stanley St. Social cycling podcast: Lidl-Trek, aero testing, skinsuits, tyres, Paris-Roubaix and the Tour Down Under."
 }

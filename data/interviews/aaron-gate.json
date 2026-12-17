@@ -1,13 +1,29 @@
 {
   "slug": "aaron-gate",
   "guest": "Aaron Gate",
-  "guestAka": ["Gate", "Gatey", "Aaron Gate Astana"],
-  "matchNames": ["Aaron Gate"],
+  "guestAka": [
+    "Gate",
+    "Gatey",
+    "Aaron Gate Astana"
+  ],
+  "matchNames": [
+    "Aaron Gate"
+  ],
   "recorded": "2026-09-19",
   "headline": "Life is just a points race",
   "dek": "Aaron Gate on the longest road to the WorldTour: three Olympic campaigns, teams folding by email, chasing Madison points with a mate, a voice note from Vinokourov, and finally a Tour de France start that went wrong five kilometres in.",
   "description": "Aaron Gate on Olympic team pursuits, teams folding beneath him, joining Astana in his thirties, the 2026 Tour and why track riders should be road riders first.",
-  "tags": ["Aaron Gate", "Astana", "team pursuit", "Olympics", "track cycling", "New Zealand cycling", "Aqua Blue Sport", "Tour de France", "lead-out"],
+  "tags": [
+    "Aaron Gate",
+    "Astana",
+    "team pursuit",
+    "Olympics",
+    "track cycling",
+    "New Zealand cycling",
+    "Aqua Blue Sport",
+    "Tour de France",
+    "lead-out"
+  ],
   "sections": [
     {
       "heading": "Always track first",
@@ -36,7 +52,10 @@
         "Aqua Blue surprised him with how organised it was from its first camp, though there were teething problems, like time trial bikes arriving so late they were assembled with hacksaws. His first Grand Tour was the 2017 Vuelta, where he spent three weeks just following the wheel in front, often without even looking at the race book. That was the year his teammate Stefan Denifl won on Los Machucos. Aaron had no idea Denifl was doping, and it was a shock when it came out later.",
         "In 2018 the team was an early adopter of tech that wasn't ready yet: one-by gearing with huge jumps between gears, disc brakes before neutral service could support them, and early tubeless tyres. In August, on his way to a ride, he got an email from the team manager: the team was closing immediately, and please don't contact him for now. Aaron recovered close to three months' pay from the UCI-held bank guarantee, but was still a few thousand euros out of pocket on expenses, in a market suddenly flooded with riders."
       ],
-      "quote": { "text": "You're telling us you're not going to pay us anymore, but we're not allowed to ask you any questions right now?", "by": "Aaron Gate, on the email that ended Aqua Blue" }
+      "quote": {
+        "text": "You're telling us you're not going to pay us anymore, but we're not allowed to ask you any questions right now?",
+        "by": "Aaron Gate, on the email that ended Aqua Blue"
+      }
     },
     {
       "heading": "Chasing Madison points with a mate",
@@ -72,7 +91,10 @@
         "In the opening team time trial in Barcelona, Aaron was fifth in line when a teammate lost his grip in the aero position and went down, bringing two riders behind with him. Aaron somehow found a gap. On stage 2 he went over the bars in a pile-up, landed on his head and shoulder, and rode the run into Montjuïc with one eye half closed before getting stitches at the finish.",
         "Then the job began: lead-outs for the team's sprinter alongside Davide Ballerini and Mike Teunissen, picking his moment in the narrowest corners against the best teams in the world. Knowing Teunissen was behind him was a comfort. Crossing the line in Paris was mostly relief that he hadn't broken a collarbone on the last day."
       ],
-      "quote": { "text": "You try something and it doesn't work. Try something else. Life is just a points race.", "by": "Aaron Gate" }
+      "quote": {
+        "text": "You try something and it doesn't work. Try something else. Life is just a points race.",
+        "by": "Aaron Gate"
+      }
     },
     {
       "heading": "Build a pursuit team from road riders",
@@ -81,5 +103,6 @@
         "He worries about moves to make track riders government-funded employees. On the road, he points out, if you don't perform, you're out. He also credits his wife and his long-time coach for keeping him steady through all the chaos."
       ]
     }
-  ]
+  ],
+  "metaDescription": "Aaron Gate interview on the Stanley St. Social cycling podcast: Astana, the Tour de France, Olympic team pursuit and track to road racing."
 }

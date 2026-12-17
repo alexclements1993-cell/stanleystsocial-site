@@ -1,14 +1,31 @@
 {
   "slug": "bas-tietema",
   "guest": "Bas Tietema",
-  "guestAka": ["Bas", "Baz", "Tour de Tietema", "Unibet Rose Rockets founder"],
-  "matchNames": ["Bas Tietema"],
+  "guestAka": [
+    "Bas",
+    "Baz",
+    "Tour de Tietema",
+    "Unibet Rose Rockets founder"
+  ],
+  "matchNames": [
+    "Bas Tietema"
+  ],
   "recorded": "2026-06-25",
   "reviewNote": "Two young riders Bas tipped had unclear names in the transcript and are left out.",
   "headline": "Three YouTubers with a dream and a PowerPoint",
   "dek": "Bas Tietema, co-founder of the Unibet Rose Rockets, joins Alex and Max fresh from the team's first Giro. He talks about building a pro team from a YouTube channel, filming the setbacks, why they'll never sell the Rockets name, and why there's more money in YouTube than in running a team.",
   "description": "Unibet Rose Rockets co-founder Bas Tietema on the team's first Giro, building a pro team from YouTube, content culture, the Rockets name, wildcards and cycling's money.",
-  "tags": ["Bas Tietema", "Unibet Rose Rockets", "Tour de Tietema", "Giro d'Italia", "Dylan Groenewegen", "YouTube", "cycling business", "UCI points", "Max Gawn"],
+  "tags": [
+    "Bas Tietema",
+    "Unibet Rose Rockets",
+    "Tour de Tietema",
+    "Giro d'Italia",
+    "Dylan Groenewegen",
+    "YouTube",
+    "cycling business",
+    "UCI points",
+    "Max Gawn"
+  ],
   "sections": [
     {
       "heading": "A Giro hangover",
@@ -23,7 +40,10 @@
         "In 2023 the team was, in Bas's words, three YouTubers with a dream and a PowerPoint. They started as a Continental team and stepped up every year, to the Giro and the big Classics. The idea was always to bring the sport closer to fans through media that reaches a new generation. Running a team, he says, turned out to be something else entirely.",
         "Early on they were called a Mickey Mouse team and a YouTube team. The organisation now has about 120 people, and Bas says 2026 is the year they were accepted as a genuine professional team. Winning a WorldTour race helped, as did competing at the Giro against much bigger budgets. They want to be both: performing on the road and making great content."
       ],
-      "quote": { "text": "I still want to be that YouTuber as well. That's our roots and culture.", "by": "Bas Tietema" }
+      "quote": {
+        "text": "I still want to be that YouTuber as well. That's our roots and culture.",
+        "by": "Bas Tietema"
+      }
     },
     {
       "heading": "Content is a culture, not a budget",
@@ -38,7 +58,10 @@
         "Asked for a friend, Bas says starting a Continental team from a media platform has a much better chance than starting from the operational side, because the hard part is showing a return when almost nobody watches those races. A podcast or YouTube channel lets you tell the team's story.",
         "His advice: just start, and make fans your main stakeholder, not sponsors. Sport is entertainment, he says. Find a way to tell your story that's more interesting than the races themselves, as Wrexham did in football and Formula 1 did on Netflix. He jokes that Alex and Max could then bring the Tour's first three stages to Australia, starting in a footy stadium."
       ],
-      "quote": { "text": "Just start. There are a lot of initiatives that have good ideas but never get started.", "by": "Bas Tietema" }
+      "quote": {
+        "text": "Just start. There are a lot of initiatives that have good ideas but never get started.",
+        "by": "Bas Tietema"
+      }
     },
     {
       "heading": "Points, wildcards and the sweet spot",
@@ -67,7 +90,10 @@
         "Whatever the budget, teams spend all of it chasing performance, Bas says. In a normal company, profit means you're doing well. In cycling, any reserve goes on another rider, so it becomes an arms race with no salary cap and no asset value. He'd love race organisers and teams to work together on a better product, even if it hurts some parts of the industry in the short term.",
         "He's frank about the alternative: if the three founders just did YouTube challenges at the Tour with two creators and some branded deals, they'd make more money than running a team. Instead they put everything back into showing what's possible in professional cycling, and he hopes it proves to be the right call."
       ],
-      "quote": { "text": "No matter how much money a team has, they spend all of their budget because they need to perform.", "by": "Bas Tietema" }
+      "quote": {
+        "text": "No matter how much money a team has, they spend all of their budget because they need to perform.",
+        "by": "Bas Tietema"
+      }
     },
     {
       "heading": "Quick fire",
@@ -76,5 +102,6 @@
         "His one UCI rule would be consistency: if something is banned, enforce it every time. He'd rather van der Poel hadn't been fined for celebrating with his top off, because the fine was worse publicity than the act. He opens his season each year watching the Australian criterium championships, followed the Australian road nationals, and would love to bring the Rockets to Tour Down Under and catch the Australian Open and a Melbourne game while he's there."
       ]
     }
-  ]
+  ],
+  "metaDescription": "Bas Tietema interview on the Stanley St. Social cycling podcast: Unibet Rose Rockets, Tour de Tietema, their first Giro d'Italia and cycling's money."
 }

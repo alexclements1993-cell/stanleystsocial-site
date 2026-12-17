@@ -1,14 +1,28 @@
 {
   "slug": "adam-hansen-cpa",
   "guest": "Adam Hansen",
-  "guestAka": ["Hansen", "CPA president"],
-  "matchNames": ["Adam Hansen"],
+  "guestAka": [
+    "Hansen",
+    "CPA president"
+  ],
+  "matchNames": [
+    "Adam Hansen"
+  ],
   "recorded": "2026-10-08",
   "reviewNote": "Adam asked not to be quoted on his guess about tracking-system contracts, so it's left out. Deaths and serious injuries are mentioned only in general terms.",
   "headline": "On call for the peloton",
   "dek": "Adam Hansen, president of the riders' union, the CPA, on cycling reform and minimum salaries, why riders text him at midnight, his top five safety fixes, GPS trackers, helmets, and why he thinks the whereabouts system catches riders out rather than catching cheats.",
   "description": "CPA president Adam Hansen on cycling reform, rider minimum wages, rolling road closures, GPS trackers, helmet standards, airbags and the problems with whereabouts.",
-  "tags": ["CPA", "riders' union", "rider safety", "cycling reform", "GPS trackers", "helmet safety", "anti-doping", "whereabouts"],
+  "tags": [
+    "CPA",
+    "riders' union",
+    "rider safety",
+    "cycling reform",
+    "GPS trackers",
+    "helmet safety",
+    "anti-doping",
+    "whereabouts"
+  ],
   "sections": [
     {
       "heading": "Inside the cycling reform talks",
@@ -37,7 +51,10 @@
         "The CPA has delegates at the major races through the national associations, while Adam covers events like the Tour Down Under, the UAE Tour and China, and drops in at Grand Tours. When something comes up, he drops whatever he's doing. The riders have a Telegram group, but he messages quieter riders individually because the loudest voices aren't always the majority. Then there's a poll, a negotiation with the organiser and, if needed, a meeting at the race.",
         "He says organisers often think the union exists to cancel races. It's the last thing he wants. He took plenty of blame after one neutralised race, but he'll do what the riders want. The good news, he says, is that riders are far more united than in the past, and that's unsettling for organisers."
       ],
-      "quote": { "text": "I have to be on call 24/7, seven days a week.", "by": "Adam Hansen" }
+      "quote": {
+        "text": "I have to be on call 24/7, seven days a week.",
+        "by": "Adam Hansen"
+      }
     },
     {
       "heading": "Vehicles on the course",
@@ -52,7 +69,10 @@
         "Adam thinks the future is circuits, which are much easier to fully protect. Until then he'd like more motorbikes and more routes for them to get back to the front without cutting through the bunch. He admits riders sometimes block motorbikes from passing, because a rider who has fought for 15 minutes for position won't easily give it up.",
         "He also thinks there are too many races. Teams go through a long licensing process covering finances, insurance, doctors and staff, while organisers don't have to meet an equivalent standard. Adam would like a race that can't run safely to lose its spot. The UCI has never allowed women's WorldTour races to overlap, and he expects reform to push the men's calendar the same way, which could mean some races are cut."
       ],
-      "quote": { "text": "Maybe we should say if you can't put on a safe race, you're out. Simple as that.", "by": "Adam Hansen" }
+      "quote": {
+        "text": "Maybe we should say if you can't put on a safe race, you're out. Simple as that.",
+        "by": "Adam Hansen"
+      }
     },
     {
       "heading": "Adam's top five",
@@ -60,7 +80,10 @@
         "His safety priorities, in order: fix rolling closures so cars can't get onto the course; GPS trackers on every rider and vehicle, with one person watching the whole race on screen; riders' worries about hookless tyres, which can crash a rider instantly after a puncture; helmet standards; and course review with real authority, so an analyst's warning about a dangerous route has to be acted on.",
         "On trackers, he says the main hold-ups have been teams' concerns about who owns rider data, finding a system that works in mountains with no mobile signal, and who pays. The CPA's position is that teams can use any system they like, as long as it sends each rider's ID, speed and location to one place. He'd be surprised if trackers aren't in every race by the middle of next year. On helmets, he says the standard tests are rated to only 22.6 km/h. Brands have told him they could make safer ones, even if they're heavier."
       ],
-      "quote": { "text": "I don't think riders realise how unsafe their current helmets are.", "by": "Adam Hansen" }
+      "quote": {
+        "text": "I don't think riders realise how unsafe their current helmets are.",
+        "by": "Adam Hansen"
+      }
     },
     {
       "heading": "Why talking about tragedy is hard for riders",
@@ -75,7 +98,10 @@
         "Riders' biggest frustration is the whereabouts system, ADAMS. Adam says it worked maybe eight times out of ten when he used it, and he was struck by the number of ongoing administrative whereabouts cases he heard about at the UCI Congress. Since last year, testers who visit outside a rider's one-hour slot and can't find them don't have to call, and the rider can still be marked down. He has heard of riders having to get statements from restaurant owners to prove where they had coffee.",
         "Three strikes and a rider's career is over, and he points out that many riders have never had another job. Some told him they'd rather be tracked all day and tested anywhere than risk an admin mistake. His goal is a seat on WADA's athlete committee, which currently has a mountain biker but no road rider, to push for testers to simply call. On Pogačar and Vingegaard's night-time tests at the Tour, he says a judge must approve them, and the reasons are never shared."
       ],
-      "quote": { "text": "Do you want to catch riders out, or do you want to catch cheaters?", "by": "Adam Hansen" }
+      "quote": {
+        "text": "Do you want to catch riders out, or do you want to catch cheaters?",
+        "by": "Adam Hansen"
+      }
     },
     {
       "heading": "Is the sport clean?",
@@ -91,5 +117,6 @@
         "Alex and Adam have agreed to record a longer episode about his career, from his Grand Tour streak to his engineering, in person in Australia in January."
       ]
     }
-  ]
+  ],
+  "metaDescription": "Adam Hansen interview on the Stanley St. Social cycling podcast: the CPA riders' union, rider safety, minimum wages, GPS trackers and cycling reform."
 }
