@@ -69,8 +69,11 @@ export function showNotes(html = '') {
   const text = decode(html
     .replace(/<\/(p|div|li|h\d)>|<br\s*\/?>/gi, '\n')
     .replace(/<[^>]+>/g, ''));
-  return text.split(/\n+/).map((t) => t.replace(/\s+/g, ' ').trim())
-    .filter((t) => t && !/support this podcast|anchor\.fm|podcasters\.spotify|send in a voice message|^https?:\/\/\S+$|^---+$/i.test(t))
+  return cleanNotes(text.split(/\n+/));
+}
+export function cleanNotes(lines = []) {
+  return lines.map((t) => t.replace(/[\u200b-\u200d\ufeff]/g, '').replace(/\s+/g, ' ').trim())
+    .filter((t) => t && !/support this podcast|anchor\.fm|podcasters\.spotify|send in a voice message|omnystudio|privacy information|^subscribe on\b|^follow (us|the show)\b|^https?:\/\/\S+$|^---+$/i.test(t))
     .slice(0, 12);
 }
 // itunes:duration is seconds ("3725") or a clock ("1:02:05" / "62:05").
@@ -286,7 +289,7 @@ async function build() {
   }
   episodes ??= JSON.parse(await readFile(p('data', 'episodes.json'), 'utf8'));
   // Re-sort saved episodes with the current rules, so a rule change applies everywhere.
-  for (const e of episodes) { e.kind = kindOf(e.title, new Date(e.date)); e.tile = tileOf(e.title, e.kind); }
+  for (const e of episodes) { e.kind = kindOf(e.title, new Date(e.date)); e.tile = tileOf(e.title, e.kind); e.summary = cleanNotes(e.summary); }
   const interviews = await loadInterviews();
   const videos = await refreshVideos();
   const races = await loadRaces();
@@ -466,7 +469,7 @@ gtag('js',new Date());gtag('config','${esc(analytics.ga4Id)}');</script>
       MORE_HREF: race ? `../../races/${race.slug}/` : '../', MORE_LINK: race ? `All ${race.short} episodes →` : 'All episodes →',
       MORE: more.map((o) => epCard(o, '../../')).join('\n'),
     }, ['RACE_LINKS', 'VIDEO', 'NOTES', 'MORE']);
-    const desc = metaCut((e.summary || []).join(' ') || `${e.title}: ${e.kind === 'Race Daily' ? 'race coverage' : e.kind === 'Social Club' ? 'the weekly cycling news show' : 'an interview'} on Stanley St. Social, the Australian cycling podcast with Max Gawn and Luke Plapp.`);
+    const desc = metaCut((e.summary || []).filter((t) => t.length > 40).join(' ') || `${e.title}: ${e.kind === 'Race Daily' ? 'race coverage' : e.kind === 'Social Club' ? 'the weekly cycling news show' : 'an interview'} on Stanley St. Social, the Australian cycling podcast with Max Gawn and Luke Plapp.`);
     const ld = { '@context': 'https://schema.org', '@graph': [
       {
         '@type': 'PodcastEpisode', name: e.title, url, description: desc, inLanguage: 'en-AU',
